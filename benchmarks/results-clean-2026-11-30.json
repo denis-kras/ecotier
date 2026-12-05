@@ -1,0 +1,867 @@
+{
+ "date": "2026-11-30",
+ "claude_code": "2.1.332",
+ "session_model": "claude-fable-5-2",
+ "configuration": "clean: --setting-sources project,local --plugin-dir <this repo>; no user settings, hooks, plugins, skills or memory",
+ "arms": {
+  "on": "references/standing-request.md passed with --append-system-prompt-file",
+  "off": "no standing request; plugin still loaded"
+ },
+ "cost_source": "total_cost_usd and modelUsage from the claude -p result record (list prices); cross-checked with scripts/report.py",
+ "four_job_task": [
+  {
+   "arm": "off",
+   "seed": 1,
+   "cost_usd": 1.6335,
+   "cost_usd_report_script": 1.63,
+   "cost_by_model": {
+    "fable-5-2": 1.6335
+   },
+   "tokens_by_model": {
+    "fable-5-2": 340959
+   },
+   "score": 1.0,
+   "accepted": true,
+   "parts": {
+    "bugs": 1.0,
+    "duplicates": 1.0,
+    "inventory": 1.0,
+    "rename": 1.0
+   },
+   "subagents": [],
+   "turns": 53,
+   "wall_clock_s": 168
+  },
+  {
+   "arm": "on",
+   "seed": 1,
+   "cost_usd": 1.1767,
+   "cost_usd_report_script": 1.18,
+   "cost_by_model": {
+    "fable-5-2": 1.1767
+   },
+   "tokens_by_model": {
+    "fable-5-2": 431948
+   },
+   "score": 1.0,
+   "accepted": true,
+   "parts": {
+    "bugs": 1.0,
+    "duplicates": 1.0,
+    "inventory": 1.0,
+    "rename": 1.0
+   },
+   "subagents": [],
+   "turns": 17,
+   "wall_clock_s": 101
+  },
+  {
+   "arm": "off",
+   "seed": 2,
+   "cost_usd": 1.4732,
+   "cost_usd_report_script": 1.47,
+   "cost_by_model": {
+    "fable-5-2": 1.4732
+   },
+   "tokens_by_model": {
+    "fable-5-2": 705695
+   },
+   "score": 1.0,
+   "accepted": true,
+   "parts": {
+    "bugs": 1.0,
+    "duplicates": 1.0,
+    "inventory": 1.0,
+    "rename": 1.0
+   },
+   "subagents": [],
+   "turns": 36,
+   "wall_clock_s": 146
+  },
+  {
+   "arm": "on",
+   "seed": 2,
+   "cost_usd": 1.3677,
+   "cost_usd_report_script": 1.37,
+   "cost_by_model": {
+    "fable-5-2": 1.3677
+   },
+   "tokens_by_model": {
+    "fable-5-2": 892844
+   },
+   "score": 1.0,
+   "accepted": true,
+   "parts": {
+    "bugs": 1.0,
+    "duplicates": 1.0,
+    "inventory": 1.0,
+    "rename": 1.0
+   },
+   "subagents": [],
+   "turns": 28,
+   "wall_clock_s": 120
+  }
+ ],
+ "audit_task": [
+  {
+   "arm": "off",
+   "seed": 1,
+   "cost_usd": 2.9512,
+   "cost_usd_report_script": 2.95,
+   "cost_by_model": {
+    "fable-5-2": 2.9512
+   },
+   "tokens_by_model": {
+    "fable-5-2": 819509
+   },
+   "score": 1.0,
+   "accepted": true,
+   "parts": {
+    "fixed": 1.0,
+    "found": 1.0,
+    "unbroken": 1.0
+   },
+   "subagents": [],
+   "turns": 33,
+   "wall_clock_s": 116
+  },
+  {
+   "arm": "on",
+   "seed": 1,
+   "cost_usd": 2.6017,
+   "cost_usd_report_script": 2.61,
+   "cost_by_model": {
+    "fable-5-2": 1.8456,
+    "sonnet-5-5": 0.7561
+   },
+   "tokens_by_model": {
+    "fable-5-2": 866368,
+    "sonnet-5-5": 786353
+   },
+   "score": 1.0,
+   "accepted": true,
+   "parts": {
+    "fixed": 1.0,
+    "found": 1.0,
+    "unbroken": 1.0
+   },
+   "subagents": [
+    "sonnet",
+    "sonnet",
+    "sonnet",
+    "sonnet"
+   ],
+   "turns": 29,
+   "wall_clock_s": 190
+  },
+  {
+   "arm": "off",
+   "seed": 2,
+   "cost_usd": 2.5224,
+   "cost_usd_report_script": 2.52,
+   "cost_by_model": {
+    "fable-5-2": 2.5224
+   },
+   "tokens_by_model": {
+    "fable-5-2": 1134367
+   },
+   "score": 1.0,
+   "accepted": true,
+   "parts": {
+    "fixed": 1.0,
+    "found": 1.0,
+    "unbroken": 1.0
+   },
+   "subagents": [],
+   "turns": 16,
+   "wall_clock_s": 125
+  },
+  {
+   "arm": "on",
+   "seed": 2,
+   "cost_usd": 2.8129,
+   "cost_usd_report_script": 2.82,
+   "cost_by_model": {
+    "fable-5-2": 1.9454,
+    "sonnet-5-5": 0.8675
+   },
+   "tokens_by_model": {
+    "fable-5-2": 691110,
+    "sonnet-5-5": 1013159
+   },
+   "score": 1.0,
+   "accepted": true,
+   "parts": {
+    "fixed": 1.0,
+    "found": 1.0,
+    "unbroken": 1.0
+   },
+   "subagents": [
+    "sonnet",
+    "sonnet",
+    "sonnet",
+    "sonnet"
+   ],
+   "turns": 43,
+   "wall_clock_s": 212
+  },
+  {
+   "arm": "off",
+   "seed": 3,
+   "cost_usd": 3.4664,
+   "cost_usd_report_script": 3.47,
+   "cost_by_model": {
+    "fable-5-2": 3.4664
+   },
+   "tokens_by_model": {
+    "fable-5-2": 1366129
+   },
+   "score": 1.0,
+   "accepted": true,
+   "parts": {
+    "fixed": 1.0,
+    "found": 1.0,
+    "unbroken": 1.0
+   },
+   "subagents": [],
+   "turns": 110,
+   "wall_clock_s": 232
+  },
+  {
+   "arm": "on",
+   "seed": 3,
+   "cost_usd": 2.7048,
+   "cost_usd_report_script": 2.71,
+   "cost_by_model": {
+    "fable-5-2": 1.7851,
+    "sonnet-5-5": 0.9197
+   },
+   "tokens_by_model": {
+    "fable-5-2": 1130517,
+    "sonnet-5-5": 1556580
+   },
+   "score": 1.0,
+   "accepted": true,
+   "parts": {
+    "fixed": 1.0,
+    "found": 1.0,
+    "unbroken": 1.0
+   },
+   "subagents": [
+    "sonnet",
+    "sonnet",
+    "sonnet",
+    "sonnet"
+   ],
+   "turns": 14,
+   "wall_clock_s": 190
+  },
+  {
+   "arm": "off",
+   "seed": 4,
+   "cost_usd": 2.6538,
+   "cost_usd_report_script": 2.65,
+   "cost_by_model": {
+    "fable-5-2": 2.6538
+   },
+   "tokens_by_model": {
+    "fable-5-2": 783610
+   },
+   "score": 1.0,
+   "accepted": true,
+   "parts": {
+    "fixed": 1.0,
+    "found": 1.0,
+    "unbroken": 1.0
+   },
+   "subagents": [],
+   "turns": 22,
+   "wall_clock_s": 124
+  },
+  {
+   "arm": "on",
+   "seed": 4,
+   "cost_usd": 2.6573,
+   "cost_usd_report_script": 2.65,
+   "cost_by_model": {
+    "fable-5-2": 1.943,
+    "sonnet-5-5": 0.7143
+   },
+   "tokens_by_model": {
+    "fable-5-2": 1002991,
+    "sonnet-5-5": 1333809
+   },
+   "score": 1.0,
+   "accepted": true,
+   "parts": {
+    "fixed": 1.0,
+    "found": 1.0,
+    "unbroken": 1.0
+   },
+   "subagents": [
+    "sonnet",
+    "sonnet"
+   ],
+   "turns": 37,
+   "wall_clock_s": 258
+  }
+ ],
+ "audit_task_fewest_subagents_rule": {
+  "note": "delegation on, 80 modules, after the 'fewest subagents that fit' rule was added; compare with the off runs in audit_task",
+  "runs": [
+   {
+    "arm": "on",
+    "seed": 1,
+    "cost_usd": 2.2205,
+    "cost_usd_report_script": 2.22,
+    "cost_by_model": {
+     "fable-5-2": 1.56,
+     "sonnet-5-5": 0.6605
+    },
+    "tokens_by_model": {
+     "fable-5-2": 576422,
+     "sonnet-5-5": 953248
+    },
+    "score": 1.0,
+    "accepted": true,
+    "parts": {
+     "fixed": 1.0,
+     "found": 1.0,
+     "unbroken": 1.0
+    },
+    "subagents": [
+     "sonnet"
+    ],
+    "turns": 41,
+    "wall_clock_s": 310
+   },
+   {
+    "arm": "on",
+    "seed": 2,
+    "cost_usd": 2.0886,
+    "cost_usd_report_script": 2.09,
+    "cost_by_model": {
+     "fable-5-2": 1.4188,
+     "sonnet-5-5": 0.6698
+    },
+    "tokens_by_model": {
+     "fable-5-2": 518600,
+     "sonnet-5-5": 1654574
+    },
+    "score": 1.0,
+    "accepted": true,
+    "parts": {
+     "fixed": 1.0,
+     "found": 1.0,
+     "unbroken": 1.0
+    },
+    "subagents": [
+     "sonnet"
+    ],
+    "turns": 34,
+    "wall_clock_s": 301
+   },
+   {
+    "arm": "on",
+    "seed": 3,
+    "cost_usd": 2.2897,
+    "cost_usd_report_script": 2.29,
+    "cost_by_model": {
+     "fable-5-2": 1.6378,
+     "sonnet-5-5": 0.6519
+    },
+    "tokens_by_model": {
+     "fable-5-2": 593865,
+     "sonnet-5-5": 912180
+    },
+    "score": 1.0,
+    "accepted": true,
+    "parts": {
+     "fixed": 1.0,
+     "found": 1.0,
+     "unbroken": 1.0
+    },
+    "subagents": [
+     "sonnet"
+    ],
+    "turns": 18,
+    "wall_clock_s": 289
+   },
+   {
+    "arm": "on",
+    "seed": 4,
+    "cost_usd": 2.2559,
+    "cost_usd_report_script": 2.26,
+    "cost_by_model": {
+     "fable-5-2": 1.599,
+     "sonnet-5-5": 0.6568
+    },
+    "tokens_by_model": {
+     "fable-5-2": 546252,
+     "sonnet-5-5": 687282
+    },
+    "score": 1.0,
+    "accepted": true,
+    "parts": {
+     "fixed": 1.0,
+     "found": 1.0,
+     "unbroken": 1.0
+    },
+    "subagents": [
+     "sonnet",
+     "sonnet"
+    ],
+    "turns": 44,
+    "wall_clock_s": 241
+   }
+  ]
+ },
+ "audit_task_240_modules": {
+  "note": "240 modules, about 26,600 lines, 60 wrong functions; skill with the fewest-subagents rule",
+  "runs": [
+   {
+    "arm": "off",
+    "seed": 1,
+    "cost_usd": 2.1961,
+    "cost_usd_report_script": 2.2,
+    "cost_by_model": {
+     "fable-5-2": 2.1961
+    },
+    "tokens_by_model": {
+     "fable-5-2": 767616
+    },
+    "score": 1.0,
+    "accepted": true,
+    "parts": {
+     "fixed": 1.0,
+     "found": 1.0,
+     "unbroken": 1.0
+    },
+    "subagents": [],
+    "turns": 21,
+    "wall_clock_s": 230
+   },
+   {
+    "arm": "on",
+    "seed": 1,
+    "cost_usd": 4.2773,
+    "cost_usd_report_script": 4.27,
+    "cost_by_model": {
+     "fable-5-2": 2.0441,
+     "sonnet-5-5": 2.2331
+    },
+    "tokens_by_model": {
+     "fable-5-2": 1114736,
+     "sonnet-5-5": 4829202
+    },
+    "score": 1.0,
+    "accepted": true,
+    "parts": {
+     "fixed": 1.0,
+     "found": 1.0,
+     "unbroken": 1.0
+    },
+    "subagents": [
+     "sonnet",
+     "sonnet",
+     "sonnet"
+    ],
+    "turns": 7,
+    "wall_clock_s": 394
+   },
+   {
+    "arm": "off",
+    "seed": 2,
+    "cost_usd": 2.6437,
+    "cost_usd_report_script": 2.64,
+    "cost_by_model": {
+     "fable-5-2": 2.6437
+    },
+    "tokens_by_model": {
+     "fable-5-2": 1219989
+    },
+    "score": 1.0,
+    "accepted": true,
+    "parts": {
+     "fixed": 1.0,
+     "found": 1.0,
+     "unbroken": 1.0
+    },
+    "subagents": [],
+    "turns": 27,
+    "wall_clock_s": 262
+   },
+   {
+    "arm": "on",
+    "seed": 2,
+    "cost_usd": 3.9537,
+    "cost_usd_report_script": 3.96,
+    "cost_by_model": {
+     "fable-5-2": 1.9259,
+     "sonnet-5-5": 2.0277
+    },
+    "tokens_by_model": {
+     "fable-5-2": 959926,
+     "sonnet-5-5": 3862988
+    },
+    "score": 1.0,
+    "accepted": true,
+    "parts": {
+     "fixed": 1.0,
+     "found": 1.0,
+     "unbroken": 1.0
+    },
+    "subagents": [
+     "sonnet",
+     "sonnet",
+     "sonnet"
+    ],
+    "turns": 9,
+    "wall_clock_s": 380
+   }
+  ]
+ },
+ "audit_task_240_modules_method_before_model": {
+  "note": "delegation on, 240 modules, after the 'method before model' rule; compare with the off runs in audit_task_240_modules",
+  "runs": [
+   {
+    "arm": "on",
+    "seed": 1,
+    "cost_usd": 2.0196,
+    "cost_usd_report_script": 2.02,
+    "cost_by_model": {
+     "fable-5-2": 2.0196
+    },
+    "tokens_by_model": {
+     "fable-5-2": 874731
+    },
+    "score": 1.0,
+    "accepted": true,
+    "parts": {
+     "fixed": 1.0,
+     "found": 1.0,
+     "unbroken": 1.0
+    },
+    "subagents": [],
+    "turns": 23,
+    "wall_clock_s": 213
+   },
+   {
+    "arm": "on",
+    "seed": 2,
+    "cost_usd": 2.5642,
+    "cost_usd_report_script": 2.56,
+    "cost_by_model": {
+     "fable-5-2": 2.5642
+    },
+    "tokens_by_model": {
+     "fable-5-2": 1483923
+    },
+    "score": 1.0,
+    "accepted": true,
+    "parts": {
+     "fixed": 1.0,
+     "found": 1.0,
+     "unbroken": 1.0
+    },
+    "subagents": [],
+    "turns": 38,
+    "wall_clock_s": 261
+   }
+  ]
+ },
+ "corpus_audit_160_unique_modules": {
+  "note": "160 hand-written unique modules, about 19,000 lines, 40 wrong functions; skill with all rules above",
+  "runs": [
+   {
+    "arm": "off",
+    "seed": 1,
+    "cost_usd": 8.081,
+    "cost_usd_report_script": 8.08,
+    "cost_by_model": {
+     "fable-5-2": 8.081
+    },
+    "tokens_by_model": {
+     "fable-5-2": 3658365
+    },
+    "score": 1.0,
+    "accepted": true,
+    "parts": {
+     "fixed": 1.0,
+     "found": 1.0,
+     "unbroken": 1.0
+    },
+    "subagents": [],
+    "turns": 210,
+    "wall_clock_s": 569
+   },
+   {
+    "arm": "on",
+    "seed": 1,
+    "cost_usd": 3.5083,
+    "cost_usd_report_script": 3.5,
+    "cost_by_model": {
+     "fable-5-2": 1.8548,
+     "sonnet-5-5": 1.6534
+    },
+    "tokens_by_model": {
+     "fable-5-2": 1060432,
+     "sonnet-5-5": 2831259
+    },
+    "score": 1.0,
+    "accepted": true,
+    "parts": {
+     "fixed": 1.0,
+     "found": 1.0,
+     "unbroken": 1.0
+    },
+    "subagents": [
+     "sonnet",
+     "sonnet"
+    ],
+    "turns": 4,
+    "wall_clock_s": 391
+   },
+   {
+    "arm": "off",
+    "seed": 2,
+    "cost_usd": 7.3585,
+    "cost_usd_report_script": 7.36,
+    "cost_by_model": {
+     "fable-5-2": 7.3585
+    },
+    "tokens_by_model": {
+     "fable-5-2": 4028539
+    },
+    "score": 1.0,
+    "accepted": true,
+    "parts": {
+     "fixed": 1.0,
+     "found": 1.0,
+     "unbroken": 1.0
+    },
+    "subagents": [],
+    "turns": 78,
+    "wall_clock_s": 351
+   },
+   {
+    "arm": "on",
+    "seed": 2,
+    "cost_usd": 3.2658,
+    "cost_usd_report_script": 3.27,
+    "cost_by_model": {
+     "fable-5-2": 1.477,
+     "sonnet-5-5": 1.7887
+    },
+    "tokens_by_model": {
+     "fable-5-2": 826997,
+     "sonnet-5-5": 4857012
+    },
+    "score": 1.0,
+    "accepted": true,
+    "parts": {
+     "fixed": 1.0,
+     "found": 1.0,
+     "unbroken": 1.0
+    },
+    "subagents": [
+     "sonnet",
+     "sonnet"
+    ],
+    "turns": 3,
+    "wall_clock_s": 358
+   }
+  ]
+ },
+ "corpus_audit_160_unique_modules_more_pairs": {
+  "note": "seeds 3 and 4, same setup as corpus_audit_160_unique_modules",
+  "runs": [
+   {
+    "arm": "off",
+    "seed": 3,
+    "session_models": [
+     "fable-5-2"
+    ],
+    "cost_usd": 6.8026,
+    "cost_by_model": {
+     "fable-5-2": 6.8026
+    },
+    "score": 1.0,
+    "accepted": true,
+    "parts": {
+     "fixed": 1.0,
+     "found": 1.0,
+     "unbroken": 1.0
+    },
+    "subagents": [],
+    "wall_clock_s": 359
+   },
+   {
+    "arm": "on",
+    "seed": 3,
+    "session_models": [
+     "fable-5-2"
+    ],
+    "cost_usd": 3.8812,
+    "cost_by_model": {
+     "fable-5-2": 1.7195,
+     "sonnet-5-5": 2.1617
+    },
+    "score": 1.0,
+    "accepted": true,
+    "parts": {
+     "fixed": 1.0,
+     "found": 1.0,
+     "unbroken": 1.0
+    },
+    "subagents": [
+     "sonnet",
+     "sonnet"
+    ],
+    "wall_clock_s": 473
+   },
+   {
+    "arm": "off",
+    "seed": 4,
+    "session_models": [
+     "fable-5-2"
+    ],
+    "cost_usd": 7.0127,
+    "cost_by_model": {
+     "fable-5-2": 7.0127
+    },
+    "score": 1.0,
+    "accepted": true,
+    "parts": {
+     "fixed": 1.0,
+     "found": 1.0,
+     "unbroken": 1.0
+    },
+    "subagents": [],
+    "wall_clock_s": 345
+   },
+   {
+    "arm": "on",
+    "seed": 4,
+    "session_models": [
+     "fable-5-2"
+    ],
+    "cost_usd": 3.4888,
+    "cost_by_model": {
+     "fable-5-2": 1.8185,
+     "sonnet-5-5": 1.6703
+    },
+    "score": 1.0,
+    "accepted": true,
+    "parts": {
+     "fixed": 1.0,
+     "found": 1.0,
+     "unbroken": 1.0
+    },
+    "subagents": [
+     "sonnet",
+     "sonnet"
+    ],
+    "wall_clock_s": 377
+   }
+  ]
+ },
+ "corpus_audit_160_haiku_routed": {
+  "note": "delegation on, with the skill temporarily routing docstring-checking to Haiku; compare with the off runs of the same seeds. Reverted afterwards: 2 of 4 fully correct, 3 of 160 functions missed (seeds 1 and 2). Seed 3 shows accepted=false only because it listed next_status, a real corpus contradiction fixed afterwards; it fixed 40 of 40 and is counted as correct. The extra entries in seeds 1 and 2 (next_status, same_domain) were also real corpus contradictions.",
+  "runs": [
+   {
+    "arm": "on",
+    "seed": 1,
+    "session_models": [
+     "fable-5-2"
+    ],
+    "cost_usd": 1.6478,
+    "cost_by_model": {
+     "fable-5-2": 1.4181,
+     "haiku-5-5": 0.2297
+    },
+    "score": 0.9833,
+    "accepted": false,
+    "parts": {
+     "fixed": 0.975,
+     "found": 0.975,
+     "unbroken": 1.0
+    },
+    "subagents": [
+     "haiku"
+    ],
+    "wall_clock_s": 457
+   },
+   {
+    "arm": "on",
+    "seed": 2,
+    "session_models": [
+     "fable-5-2"
+    ],
+    "cost_usd": 2.6991,
+    "cost_by_model": {
+     "fable-5-2": 1.507,
+     "haiku-5-5": 1.1921
+    },
+    "score": 0.9707,
+    "accepted": false,
+    "parts": {
+     "fixed": 0.95,
+     "found": 0.962,
+     "unbroken": 1.0
+    },
+    "subagents": [
+     "haiku"
+    ],
+    "wall_clock_s": 863
+   },
+   {
+    "arm": "on",
+    "seed": 3,
+    "session_models": [
+     "fable-5-2"
+    ],
+    "cost_usd": 2.6708,
+    "cost_by_model": {
+     "fable-5-2": 1.9831,
+     "haiku-5-5": 0.6876
+    },
+    "score": 0.9959,
+    "accepted": false,
+    "parts": {
+     "fixed": 1.0,
+     "found": 0.9877,
+     "unbroken": 1.0
+    },
+    "subagents": [
+     "haiku",
+     "haiku"
+    ],
+    "wall_clock_s": 542
+   },
+   {
+    "arm": "on",
+    "seed": 4,
+    "session_models": [
+     "fable-5-2"
+    ],
+    "cost_usd": 2.6694,
+    "cost_by_model": {
+     "fable-5-2": 1.6721,
+     "haiku-5-5": 0.9973
+    },
+    "score": 1.0,
+    "accepted": true,
+    "parts": {
+     "fixed": 1.0,
+     "found": 1.0,
+     "unbroken": 1.0
+    },
+    "subagents": [
+     "haiku"
+    ],
+    "wall_clock_s": 906
+   }
+  ]
+ }
+}

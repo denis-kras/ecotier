@@ -1,0 +1,8 @@
+{
+  "name": "ecotier",
+  "description": "Standing model routing policy: the session model is a ceiling, not a default. Ships the routing skill. Standing delegation is opt-in: the user enables it with their own rules file, and the plugin runs no hooks.",
+  "version": "0.1.0",
+  "author": { "name": "denis-kras" },
+  "license": "MIT",
+  "keywords": ["routing", "delegation", "subagents", "model-selection", "ceiling"]
+}

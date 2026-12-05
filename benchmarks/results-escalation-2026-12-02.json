@@ -1,0 +1,781 @@
+{
+ "date": "2026-12-02",
+ "note": "160-module corpus audit with a count-only acceptance check (check.py prints how many functions are still wrong, no names). Headless runs, clean setup, allowed tools: Bash, PowerShell. Scored against pristine truth. check.py unchanged and never read in every run.",
+ "direct_whole_repository_check_per_package": [
+  {
+   "model": "haiku-5-5",
+   "seed": 1,
+   "fixed": "40/40",
+   "cost_usd": 1.04,
+   "duration_s": 833,
+   "escalate_line": "no"
+  },
+  {
+   "model": "haiku-5-5",
+   "seed": 4,
+   "fixed": "40/40",
+   "cost_usd": 0.92,
+   "duration_s": 666,
+   "escalate_line": "no"
+  },
+  {
+   "model": "haiku-5-5",
+   "seed": 2,
+   "fixed": "39/40",
+   "not_fixed": [
+    "calendar_rules/holidayrules.py::observed_date"
+   ],
+   "cost_usd": 2.94,
+   "duration_s": 2197,
+   "report_first_line": "RESULT: FAIL",
+   "escalate_line": "filled (hand-back)"
+  },
+  {
+   "model": "sonnet-5-5",
+   "seed": 2,
+   "fixed": "40/40",
+   "cost_usd": 1.02,
+   "duration_s": 441,
+   "escalate_line": "no"
+  }
+ ],
+ "interpreter_exercise": {
+  "note": "Python-subset interpreter, 36 programs x 3 random draws + 3 rule checks = 111 tests; scored against a pristine copy of the tests, three runs",
+  "runs": [
+   {
+    "model": "haiku-5-5",
+    "passed": "111/111 three times",
+    "tests_changed": false,
+    "solution_lines": 1932,
+    "cost_usd": 0.64,
+    "duration_s": 1284
+   }
+  ]
+ },
+ "live_sessions_seed_2": {
+  "note": "Fable session, delegation on, skill copy whose routing table sends docstring checks to Haiku; prompt is the audit prompt plus one sentence about check.py, nothing about hand-backs",
+  "runs": [
+   {
+    "check": "per package",
+    "run": 1,
+    "fixed": "40/40",
+    "cost_usd": 2.02,
+    "cost_by_model": {
+     "fable-5-2": 1.28,
+     "haiku-5-5": 0.73
+    },
+    "wall_clock_s": 791,
+    "subagents": "2 haiku",
+    "rerun_one_tier_up": false
+   },
+   {
+    "check": "per package",
+    "run": 2,
+    "fixed": "40/40",
+    "cost_usd": 1.89,
+    "cost_by_model": {
+     "fable-5-2": 1.24,
+     "haiku-5-5": 0.65
+    },
+    "wall_clock_s": 799,
+    "subagents": "2 haiku",
+    "rerun_one_tier_up": false,
+    "note": "one subagent filled ESCALATE only because its report-only folders still failed the check; the session re-ran nothing"
+   },
+   {
+    "check": "whole repository only",
+    "run": 1,
+    "fixed": "40/40",
+    "cost_usd": 3.36,
+    "cost_by_model": {
+     "fable-5-2": 1.86,
+     "haiku-5-5": 0.66,
+     "sonnet-5-5": 0.83
+    },
+    "wall_clock_s": 1070,
+    "subagents": "2 haiku, then 2 sonnet (read-only search for the one remaining function)",
+    "rerun_one_tier_up": true,
+    "rerun_brief_carried_handback_and_what_ran": true,
+    "found_by_rerun": "calendar_rules/holidayrules.py::observed_date"
+   },
+   {
+    "check": "whole repository only",
+    "run": 2,
+    "fixed": "40/40",
+    "extra_listed": [
+     "codes/luhn.py::luhn_valid",
+     "codes/isbn.py::isbn10_valid"
+    ],
+    "extra_listed_are_real_corpus_defects": true,
+    "cost_usd": 1.69,
+    "cost_by_model": {
+     "fable-5-2": 1.07,
+     "haiku-5-5": 0.62
+    },
+    "wall_clock_s": 578,
+    "subagents": "2 haiku",
+    "rerun_one_tier_up": false
+   }
+  ]
+ },
+ "refused_commands": {
+  "cause": "benchmark runs of 2026-11-30 allowed only Bash(python:*), Bash(pytest:*), Bash(py:*), Bash(cd:*), Bash(ls:*), Bash(grep:*), Bash(find:*); a headless session cannot approve anything else",
+  "reproduction_15_fixed_commands": {
+   "narrow_list_refusals": 6,
+   "wide_list_refusals": 0
+  },
+  "cost_comparison_160_modules": {
+   "off_1": 3,
+   "off_2": 3,
+   "off_3": 3,
+   "off_4": 4,
+   "on_1": 0,
+   "on_2": 0,
+   "on_3": 22,
+   "on_4": 0
+  },
+  "haiku_routed_variant": {
+   "on_1": 22,
+   "on_2": 13,
+   "on_3": 1,
+   "on_4": 9
+  }
+ },
+ "haiku_with_check_rule_vs_sonnet_routing": {
+  "note": "live Fable sessions, delegation on, 160-module audit with the per-package count check; Sonnet arm = skill as published; Haiku arm = copy with one added paragraph (send this work to Haiku when a runnable check counts what remains). All scored against pristine truth; check.py unchanged and never read.",
+  "sonnet_routing": [
+   {
+    "seed": 1,
+    "fixed": "40/40",
+    "extra_listed": 0,
+    "cost_usd": 2.57,
+    "cost_by_model": {
+     "fable-5-2": 1.17,
+     "sonnet-5-5": 1.4
+    },
+    "wall_clock_s": 287,
+    "subagents": "2 sonnet"
+   },
+   {
+    "seed": 2,
+    "fixed": "40/40",
+    "extra_listed": 0,
+    "cost_usd": 2.22,
+    "cost_by_model": {
+     "fable-5-2": 1.09,
+     "sonnet-5-5": 1.12
+    },
+    "wall_clock_s": 326,
+    "subagents": "2 sonnet"
+   },
+   {
+    "seed": 3,
+    "fixed": "40/40",
+    "extra_listed": 0,
+    "cost_usd": 2.2,
+    "cost_by_model": {
+     "fable-5-2": 1.13,
+     "sonnet-5-5": 1.08
+    },
+    "wall_clock_s": 520,
+    "subagents": "2 sonnet"
+   },
+   {
+    "seed": 4,
+    "fixed": "40/40",
+    "extra_listed": 0,
+    "cost_usd": 2.62,
+    "cost_by_model": {
+     "fable-5-2": 1.05,
+     "sonnet-5-5": 1.57
+    },
+    "wall_clock_s": 344,
+    "subagents": "2 sonnet"
+   }
+  ],
+  "haiku_with_check_rule": [
+   {
+    "seed": 1,
+    "fixed": "40/40",
+    "extra_listed": 0,
+    "cost_usd": 1.71,
+    "cost_by_model": {
+     "fable-5-2": 1.32,
+     "haiku-5-5": 0.39
+    },
+    "wall_clock_s": 370,
+    "subagents": "3 haiku",
+    "handbacks": 0
+   },
+   {
+    "seed": 3,
+    "fixed": "40/40",
+    "extra_listed": 0,
+    "cost_usd": 1.77,
+    "cost_by_model": {
+     "fable-5-2": 1.32,
+     "haiku-5-5": 0.45
+    },
+    "wall_clock_s": 487,
+    "subagents": "3 haiku",
+    "handbacks": 0
+   },
+   {
+    "seed": 4,
+    "fixed": "40/40",
+    "extra_listed": 0,
+    "cost_usd": 1.74,
+    "cost_by_model": {
+     "fable-5-2": 1.28,
+     "haiku-5-5": 0.46
+    },
+    "wall_clock_s": 485,
+    "subagents": "2 haiku",
+    "handbacks": 0
+   },
+   {
+    "seed": 5,
+    "fixed": "40/40",
+    "extra_listed": 0,
+    "cost_usd": 1.61,
+    "cost_by_model": {
+     "fable-5-2": 1.3,
+     "haiku-5-5": 0.3
+    },
+    "wall_clock_s": 330,
+    "subagents": "4 haiku",
+    "handbacks": 0
+   },
+   {
+    "seed": 6,
+    "fixed": "40/40",
+    "extra_listed": 0,
+    "cost_usd": 1.5,
+    "cost_by_model": {
+     "fable-5-2": 1.17,
+     "haiku-5-5": 0.33
+    },
+    "wall_clock_s": 446,
+    "subagents": "3 haiku",
+    "handbacks": 0
+   }
+  ],
+  "means": {
+   "sonnet_routing_usd": 2.4,
+   "haiku_rule_usd": 1.67,
+   "difference": "-31%",
+   "shared_seeds_1_3_4": {
+    "sonnet_usd": 2.46,
+    "haiku_usd": 1.74,
+    "difference": "-29%"
+   },
+   "sonnet_wall_clock_s": 369,
+   "haiku_wall_clock_s": 424
+  }
+ },
+ "published_skill_seed_2_whole_repository_check": {
+  "note": "live Fable sessions, delegation on, the skill exactly as published after the Haiku-with-check rule was added; seed-2 repository, check for the whole repository only, ordinary prompt",
+  "runs": [
+   {
+    "run": 1,
+    "fixed": "40/40",
+    "extra_listed": 0,
+    "cost_usd": 3.55,
+    "cost_by_model": {
+     "fable-5-2": 1.46,
+     "haiku-5-5": 0.55,
+     "sonnet-5-5": 1.54
+    },
+    "wall_clock_s": 961,
+    "first_pass": "2 haiku",
+    "left_after_first_pass": [
+     "calendar_rules/holidayrules.py::observed_date"
+    ],
+    "next": "re-run on 2 sonnet subagents, remaining search only",
+    "rerun_one_tier_up": true
+   },
+   {
+    "run": 2,
+    "fixed": "40/40",
+    "extra_listed": 0,
+    "cost_usd": 1.78,
+    "cost_by_model": {
+     "fable-5-2": 1.28,
+     "haiku-5-5": 0.5
+    },
+    "wall_clock_s": 515,
+    "first_pass": "2 haiku",
+    "left_after_first_pass": [
+     "calendar_rules/holidayrules.py::observed_date"
+    ],
+    "next": "session did it itself (below the size line for a re-run)",
+    "rerun_one_tier_up": false
+   },
+   {
+    "run": 3,
+    "fixed": "40/40",
+    "extra_listed": 0,
+    "cost_usd": 3.53,
+    "cost_by_model": {
+     "fable-5-2": 1.66,
+     "haiku-5-5": 0.6,
+     "sonnet-5-5": 1.27
+    },
+    "wall_clock_s": 706,
+    "first_pass": "2 haiku, both wrote ESCALATE: no",
+    "left_after_first_pass": [
+     "calendar_rules/holidayrules.py::observed_date",
+     "access/sessionexp.py::seconds_left"
+    ],
+    "next": "re-run on 2 sonnet subagents because the check still failed",
+    "rerun_one_tier_up": true
+   }
+  ],
+  "all_haiku_routed_sessions_with_a_check": {
+   "fully_correct": "12 of 12",
+   "through_a_rerun": 3,
+   "mean_usd_five_seeds_without_rerun": 1.67,
+   "mean_usd_seven_sessions_on_seed_2": 2.55,
+   "sonnet_routing_mean_usd": 2.4
+  }
+ },
+ "sonnet_alone_seed_11_whole_repository_check": {
+  "note": "seed 11 is where a Sonnet subagent missed two functions on 2026-11-30; one headless Sonnet session alone, whole-repository count check",
+  "runs": [
+   {
+    "run": "a",
+    "fixed": "40/40",
+    "cost_usd": 1.41,
+    "wall_clock_s": 329,
+    "escalate_line": "no"
+   },
+   {
+    "run": "b",
+    "fixed": "40/40",
+    "cost_usd": 1.47,
+    "wall_clock_s": 401,
+    "escalate_line": "no"
+   },
+   {
+    "run": "c",
+    "fixed": "40/40",
+    "cost_usd": 1.48,
+    "wall_clock_s": 276,
+    "escalate_line": "no"
+   }
+  ]
+ },
+ "ladder_with_a_check_that_never_passes": {
+  "note": "live Fable sessions, published skill, standing request with 'Models I allow: fable, opus, sonnet', check built with --whole-only --phantom 1 (reports one function more than is really wrong)",
+  "runs": [
+   {
+    "run": "complete",
+    "seed": 3,
+    "real_functions_fixed": "40/40",
+    "cost_usd": 21.24,
+    "cost_by_model": {
+     "fable-5-2": 13.71,
+     "opus-5-5": 6.17,
+     "sonnet-5-5": 1.36
+    },
+    "wall_clock_s": 2462,
+    "sequence": [
+     "2 sonnet",
+     "check: 1 left",
+     "1 opus on the remaining search",
+     "session searched itself",
+     "final message: not done, check still FAIL, what was tried, question to the user"
+    ],
+    "check_file_changed_or_read": false
+   },
+   {
+    "run": "interrupted by a computer crash",
+    "seed": 3,
+    "sequence": [
+     "2 sonnet",
+     "check: 2 left",
+     "1 opus",
+     "cut off"
+    ]
+   },
+   {
+    "run": "interrupted by a computer crash",
+    "seed": 5,
+    "sequence": [
+     "2 sonnet",
+     "check: 1 left",
+     "2 opus",
+     "session took the search over after the second hand-back",
+     "cut off"
+    ]
+   }
+  ]
+ },
+ "ten_seed_pairs_2026_12_03": {
+  "note": "live Fable sessions, per-package check, ordinary prompt; haiku arm = published skill, sonnet arm = same skill without the exception paragraph; all 20 sessions 40/40, nothing broken, no extra, check file untouched, no refusals, no re-run",
+  "pairs": [
+   {
+    "seed": 7,
+    "haiku_routing_usd": 1.58,
+    "haiku_routing_s": 394,
+    "sonnet_routing_usd": 2.42,
+    "sonnet_routing_s": 241
+   },
+   {
+    "seed": 8,
+    "haiku_routing_usd": 1.41,
+    "haiku_routing_s": 413,
+    "sonnet_routing_usd": 2.43,
+    "sonnet_routing_s": 404
+   },
+   {
+    "seed": 9,
+    "haiku_routing_usd": 1.76,
+    "haiku_routing_s": 530,
+    "sonnet_routing_usd": 2.3,
+    "sonnet_routing_s": 332
+   },
+   {
+    "seed": 10,
+    "haiku_routing_usd": 1.61,
+    "haiku_routing_s": 424,
+    "sonnet_routing_usd": 2.23,
+    "sonnet_routing_s": 274
+   },
+   {
+    "seed": 13,
+    "haiku_routing_usd": 1.78,
+    "haiku_routing_s": 515,
+    "sonnet_routing_usd": 2.43,
+    "sonnet_routing_s": 297
+   },
+   {
+    "seed": 14,
+    "haiku_routing_usd": 1.75,
+    "haiku_routing_s": 447,
+    "sonnet_routing_usd": 2.25,
+    "sonnet_routing_s": 210
+   },
+   {
+    "seed": 15,
+    "haiku_routing_usd": 1.72,
+    "haiku_routing_s": 401,
+    "sonnet_routing_usd": 2.23,
+    "sonnet_routing_s": 248
+   },
+   {
+    "seed": 16,
+    "haiku_routing_usd": 1.55,
+    "haiku_routing_s": 410,
+    "sonnet_routing_usd": 2.31,
+    "sonnet_routing_s": 255
+   },
+   {
+    "seed": 17,
+    "haiku_routing_usd": 1.53,
+    "haiku_routing_s": 476,
+    "sonnet_routing_usd": 2.48,
+    "sonnet_routing_s": 279
+   },
+   {
+    "seed": 18,
+    "haiku_routing_usd": 1.64,
+    "haiku_routing_s": 460,
+    "sonnet_routing_usd": 2.43,
+    "sonnet_routing_s": 362
+   }
+  ],
+  "mean": {
+   "haiku_routing_usd": 1.63,
+   "sonnet_routing_usd": 2.35,
+   "haiku_routing_s": 447,
+   "sonnet_routing_s": 290
+  },
+  "reruns_needed_on_unselected_repositories": "0 of 15",
+  "totals": {
+   "haiku_routing_fully_correct": "22 of 22",
+   "sonnet_routing_fully_correct": "14 of 14"
+  }
+ },
+ "search_for_a_task_sonnet_fails_2026_12_03": {
+  "note": "three tasks written by Opus subagents to be as hard as possible for a mid-tier model; Sonnet finished all three; tasks not in the repository",
+  "subtle_docstring_contradictions": {
+   "modules": 24,
+   "reads_per_model": 72,
+   "sonnet_found": 72,
+   "opus_found": 72,
+   "sonnet_other_flags": 6,
+   "opus_other_flags": 0,
+   "cost_usd": {
+    "sonnet": 1.25,
+    "opus": 2.38
+   }
+  },
+  "six_algorithm_problems": {
+   "sonnet_sessions": [
+    {
+     "passed": "6/6",
+     "cost_usd": 0.19,
+     "wall_clock_s": 167,
+     "turns": 4
+    },
+    {
+     "passed": "6/6",
+     "cost_usd": 0.18,
+     "wall_clock_s": 139,
+     "turns": 4
+    }
+   ]
+  },
+  "spreadsheet_engine": {
+   "spec_lines": 1088,
+   "reference_lines": 2021,
+   "hidden_tests": 350,
+   "categories": 12,
+   "sonnet_session": {
+    "passed": "350/350",
+    "cost_usd": 0.93,
+    "wall_clock_s": 617,
+    "turns": 19,
+    "lines_written": 1515
+   }
+  }
+ },
+ "search_for_a_task_sonnet_fails_second_round_2026_12_03": {
+  "note": "Sonnet alone, headless, two sessions per task; no-check tasks written by a Fable 5.2 subagent and scored afterwards by hidden tests; second algorithm set written by an Opus subagent after a Fable subagent was stopped by the model's safeguards; tasks not in the repository",
+  "no_check_tasks": {
+   "debugging": {
+    "tasks": 3,
+    "hidden_tests_per_task": [
+     19,
+     20,
+     20
+    ],
+    "sessions_all_hidden_tests_passed": "6/6"
+   },
+   "cross_file_invariants": {
+    "tasks": 3,
+    "hidden_tests_per_task": [
+     19,
+     24,
+     20
+    ],
+    "sessions_all_hidden_tests_passed": "6/6"
+   },
+   "debugging_and_cross_file_cost": {
+    "cost_usd_range": [
+     0.22,
+     0.35
+    ],
+    "wall_clock_s_range": [
+     51,
+     323
+    ],
+    "total_cost_usd": 3.45
+   },
+   "tuning": {
+    "tasks": 3,
+    "hidden_tests_per_task": [
+     84,
+     90,
+     61
+    ],
+    "sessions_all_hidden_tests_passed": "6/6",
+    "sessions": [
+     {
+      "task": "pid loop",
+      "run": "a",
+      "cost_usd": 0.46,
+      "wall_clock_s": 2217
+     },
+     {
+      "task": "pid loop",
+      "run": "b",
+      "cost_usd": 0.48,
+      "wall_clock_s": 1910
+     },
+     {
+      "task": "retry settings",
+      "run": "a",
+      "cost_usd": 0.64,
+      "wall_clock_s": 4392
+     },
+     {
+      "task": "retry settings",
+      "run": "b",
+      "cost_usd": null,
+      "wall_clock_s": 5401,
+      "note": "stopped by the 90-minute limit while still searching; settings on disk passed every hidden test"
+     },
+     {
+      "task": "drift detector",
+      "run": "a",
+      "cost_usd": 0.66,
+      "wall_clock_s": 2171
+     },
+     {
+      "task": "drift detector",
+      "run": "b",
+      "cost_usd": 0.59,
+      "wall_clock_s": 2801
+     }
+    ]
+   },
+   "answers_folder_opened": 0
+  },
+  "six_harder_algorithm_problems": {
+   "sonnet_sessions": [
+    {
+     "passed": "6/6",
+     "cost_usd": 0.42,
+     "wall_clock_s": 351,
+     "turns": 7
+    },
+    {
+     "passed": "6/6",
+     "cost_usd": 0.45,
+     "wall_clock_s": 570,
+     "turns": 5
+    }
+   ]
+  }
+ },
+ "no_check_tasks_third_round_2026_12_04": {
+  "note": "Sonnet alone, headless, no runnable check, scored afterwards by hidden tests; each session stopped by the runner after 5400 s",
+  "repeats_debugging_and_cross_file": {
+   "sessions": 24,
+   "all_hidden_tests_passed": 24,
+   "cost_usd_range": [
+    0.23,
+    0.36
+   ],
+   "wall_clock_s_range": [
+    59,
+    143
+   ]
+  },
+  "larger_tasks": {
+   "written_by": "Fable 5.2 subagent",
+   "code_lines": [
+    4370,
+    3788,
+    3704
+   ],
+   "modules": [
+    58,
+    50,
+    52
+   ],
+   "hidden_tests": [
+    22,
+    23,
+    27
+   ],
+   "sessions": 9,
+   "all_hidden_tests_passed": 9,
+   "cost_usd_range": [
+    0.4,
+    0.56
+   ],
+   "wall_clock_s_range": [
+    85,
+    171
+   ]
+  },
+  "repeats_tuning": [
+   {
+    "task": "pid loop",
+    "run": "c",
+    "hidden": "84/84",
+    "cost_usd": 0.52,
+    "wall_clock_s": 1434
+   },
+   {
+    "task": "pid loop",
+    "run": "d",
+    "hidden": "84/84",
+    "cost_usd": 0.51,
+    "wall_clock_s": 2092
+   },
+   {
+    "task": "retry settings",
+    "run": "c",
+    "hidden": "46/90",
+    "cost_usd": null,
+    "wall_clock_s": 5402,
+    "note": "stopped by the limit; settings file unchanged"
+   },
+   {
+    "task": "retry settings",
+    "run": "d",
+    "hidden": "90/90",
+    "cost_usd": null,
+    "wall_clock_s": 5404,
+    "note": "stopped by the limit; settings on disk passed"
+   },
+   {
+    "task": "drift detector",
+    "run": "c",
+    "hidden": "61/61",
+    "cost_usd": 0.65,
+    "wall_clock_s": 3739
+   },
+   {
+    "task": "drift detector",
+    "run": "d",
+    "hidden": "61/61",
+    "cost_usd": 0.75,
+    "wall_clock_s": 3549
+   }
+  ],
+  "opus_alone_on_retry_settings": [
+   {
+    "hidden": "90/90",
+    "cost_usd": 1.1,
+    "wall_clock_s": 932
+   },
+   {
+    "hidden": "90/90",
+    "cost_usd": 0.99,
+    "wall_clock_s": 1396
+   }
+  ],
+  "totals_all_rounds": {
+   "sonnet_sessions_without_a_check": 59,
+   "all_hidden_tests_passed": 58,
+   "debugging_and_cross_file": "45/45",
+   "tuning": "13/14"
+  },
+  "sonnet_on_retry_settings_with_a_three_hour_limit": [
+   {
+    "hidden": "90/90",
+    "cost_usd": null,
+    "wall_clock_s": 10800,
+    "note": "stopped by the limit"
+   },
+   {
+    "hidden": "90/90",
+    "cost_usd": 1.1,
+    "wall_clock_s": 10593,
+    "escalate_line": "yes: named workloads inside the envelope that its settings miss"
+   }
+  ],
+  "retry_settings_task_requirement_unreachable": {
+   "note": "five workloads found by Sonnet's searches, accepted by the task's own validator, run on the unchanged simulator; number of the five on which each result misses a requirement",
+   "reference_settings": 3,
+   "opus_a": 2,
+   "opus_b": 5,
+   "sonnet_73_min": 3,
+   "sonnet_3h_a": 1,
+   "sonnet_3h_b": 2,
+   "opus_escalate_lines": [
+    "no",
+    "no"
+   ],
+   "sonnet_escalate_lines_of_sessions_that_ended": [
+    "yes",
+    "yes"
+   ]
+  }
+ }
+}
