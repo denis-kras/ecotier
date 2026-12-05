@@ -111,6 +111,8 @@ git clone https://github.com/denis-kras/ecotier ~/.claude/skills/ecotier
 
 Then start a new Claude Code session.
 
+**Recommended: turn on auto-update.** Claude Code leaves auto-update off for third-party marketplaces such as this one, so without it you keep the version you installed until you update by hand. In a session, run `/plugin`, open the **Marketplaces** tab, select `denis-kras` and turn auto-update on. Claude Code never updates a clone; run `git pull` in it instead. See [Updates](#updates).
+
 ### Turn on standing delegation (optional, once per machine)
 
 In a Claude Code session, run:
@@ -156,13 +158,15 @@ Standing delegation applies again from your next message. These commands change 
 
 ## Updates
 
-The version is in `.claude-plugin/plugin.json`, and `CHANGELOG.md` lists what each version changed. Claude Code installs an update only when that version changes. Auto-update is off by default for a marketplace like this one: turn it on in `/plugin` on the **Marketplaces** tab, or update by hand with
+The version is in `.claude-plugin/plugin.json`, and `CHANGELOG.md` lists what each version changed. Claude Code installs an update only when that version changes, and installs it by itself only when auto-update is on for the marketplace (see Install). Otherwise, update by hand with
 
 ```
 claude plugin update ecotier@denis-kras
 ```
 
 or with **Update now** on the plugin's page in the **Installed** tab of `/plugin`. If you cloned the repository instead, run `git pull` in it.
+
+Each version is also published as a release on GitHub, with its changelog entry. To be told when one comes out, open the repository on GitHub, choose **Watch**, then **Custom**, and select **Releases**.
 
 Your rules file, `~/.claude/rules/ecotier.md`, is your own copy and does not change when the plugin updates. When the changelog says a version changed the standing request, run `/ecotier:enable` again: it shows you the differences and asks before replacing your file.
 

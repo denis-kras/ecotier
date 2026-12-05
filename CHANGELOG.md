@@ -8,6 +8,12 @@ Until 1.0.0, the middle number goes up when a rule, a command or the standing re
 what Claude does, and the last number goes up for wording, documentation, tests and fixes that
 do not.
 
+## 0.1.1 (2026-12-05)
+
+- README: the install instructions recommend turning on auto-update for the marketplace, because
+  Claude Code leaves it off for third-party marketplaces, and the Updates section says how to be
+  told about new versions through GitHub releases.
+
 ## 0.1.0 (2026-12-05)
 
 First release.
