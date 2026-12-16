@@ -1,0 +1,120 @@
+{
+ "date": "2026-12-16",
+ "claude_code": "2.1.350",
+ "session_model": "claude-fable-5-2",
+ "effort": "medium",
+ "task": "four small jobs (make_task.py)",
+ "configuration": "clean: --setting-sources project,local --plugin-dir <plugin copy>; both sides got references/standing-request.md with --append-system-prompt-file, mode on added references/eco-fable.md",
+ "skill_note": "SKILL.md as released in 0.2.0, except for the measured figures added to the Eco-Fable section afterwards",
+ "runs": [
+  {
+   "mode": "off",
+   "seed": 1,
+   "cost_usd": 0.9722,
+   "cost_by_model": {
+    "fable-5-2": 0.9722
+   },
+   "accepted": true,
+   "score": 1.0,
+   "subagents": [],
+   "duration_s": 59
+  },
+  {
+   "mode": "off",
+   "seed": 2,
+   "cost_usd": 0.8985,
+   "cost_by_model": {
+    "fable-5-2": 0.8985
+   },
+   "accepted": true,
+   "score": 1.0,
+   "subagents": [],
+   "duration_s": 49
+  },
+  {
+   "mode": "off",
+   "seed": 3,
+   "cost_usd": 0.9075,
+   "cost_by_model": {
+    "fable-5-2": 0.9075
+   },
+   "accepted": true,
+   "score": 1.0,
+   "subagents": [],
+   "duration_s": 47
+  },
+  {
+   "mode": "off",
+   "seed": 4,
+   "cost_usd": 0.8451,
+   "cost_by_model": {
+    "fable-5-2": 0.8451
+   },
+   "accepted": true,
+   "score": 1.0,
+   "subagents": [],
+   "duration_s": 47
+  },
+  {
+   "mode": "on",
+   "seed": 1,
+   "cost_usd": 0.9654,
+   "cost_by_model": {
+    "fable-5-2": 0.7282,
+    "sonnet-5-5": 0.2372
+   },
+   "accepted": true,
+   "score": 1.0,
+   "subagents": [
+    "sonnet"
+   ],
+   "duration_s": 124
+  },
+  {
+   "mode": "on",
+   "seed": 2,
+   "cost_usd": 0.9369,
+   "cost_by_model": {
+    "fable-5-2": 0.7204,
+    "sonnet-5-5": 0.2165
+   },
+   "accepted": true,
+   "score": 1.0,
+   "subagents": [
+    "sonnet"
+   ],
+   "duration_s": null,
+   "note": "subagent ran in the background; the recorded durations leave out the wait for it"
+  },
+  {
+   "mode": "on",
+   "seed": 3,
+   "cost_usd": 0.7779,
+   "cost_by_model": {
+    "fable-5-2": 0.6096,
+    "sonnet-5-5": 0.1683
+   },
+   "accepted": true,
+   "score": 1.0,
+   "subagents": [
+    "sonnet"
+   ],
+   "duration_s": 101
+  },
+  {
+   "mode": "on",
+   "seed": 4,
+   "cost_usd": 0.7889,
+   "cost_by_model": {
+    "fable-5-2": 0.6045,
+    "sonnet-5-5": 0.1844
+   },
+   "accepted": true,
+   "score": 1.0,
+   "subagents": [
+    "sonnet"
+   ],
+   "duration_s": 102
+  }
+ ]
+}

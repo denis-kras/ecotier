@@ -105,6 +105,39 @@ everything. Decide HOW the unit should be done, then who does it. Delegate the c
 not the expensive one. (Added after the 26,600-line result, and it removed that loss when
 the runs were repeated.)
 
+### Eco-Fable mode
+
+**On only when the user's instructions contain the heading "Eco-Fable mode: on"** (the rules file
+`~/.claude/rules/ecotier-eco-fable.md`), or the user ran `/ecotier:enable-eco-fable` earlier in
+this session. Only the user's own `/ecotier:enable-eco-fable` turns it on. Never write that file
+yourself outside that command, never infer the mode from a message about saving Fable, and do not
+suggest it. It acts only in a Fable session with standing delegation on and not paused.
+Otherwise skip this section.
+
+The user has a tight limit on Fable and accepts a higher total. So the question changes from
+"does delegating cost less?" to **"does delegating use less Fable?"** A subagent's startup and
+its own tokens no longer count. What you spend on it does: the brief, the report and the check.
+
+- **The line for any cheaper tier:** about 400 lines to read, 100 to write, or 6 tool calls,
+  counted over the WHOLE batch and not per unit.
+- **Batch first, then test.** Put all the small units of a task in ONE brief, on the highest tier
+  any of them needs. Units that would each stay with you often pass together.
+- **Keep the brief short.** Point to files and to the user's own words; do not paste content or
+  work out the answer first. Reading the files to write the brief spends what you meant to save.
+- **Accept on the done-condition.** Read the check's output in the report, or run the check once.
+  Do not re-read the files or redo the work.
+- **Below the line, still do it yourself.** For a two-line edit the brief is longer than the work.
+
+The line is worked out from list prices, not measured. Measured 2026-12-16 on four small jobs in
+one 65-file repository: one Sonnet brief for all four used 27% less Fable than the normal size
+test, which delegated nothing (four pairs, 20% to 33%, all correct), and took about twice as
+long. Measured 2026-11-30: one subagent per job, with the work re-checked by redoing it, used 15%
+MORE Fable than not delegating. Batching and not redoing are what make this mode work.
+
+Everything else here stands: the ceiling, the allowed models, what stays with you, method before
+model, and model tags. In the assignment notes, say `(eco-fable)` on a unit you delegated only
+because of this mode, and never call that a cost saving.
+
 ## Which tier
 
 | Session model | May route to | Never |
@@ -327,3 +360,5 @@ A report is an artifact, not a result. Check it, cheaply:
   session. Only the user can run it. Do not quote savings from memory; point to the report.
 - The standing request is the user's own file. This plugin runs no hooks. `/ecotier:enable`
   writes the file and asks which models to allow; `/ecotier:disable` removes it.
+- `/ecotier:enable-eco-fable` and `/ecotier:disable-eco-fable` switch Eco-Fable mode. Only the
+  user can run them.

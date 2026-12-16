@@ -8,6 +8,17 @@ Until 1.0.0, the middle number goes up when a rule, a command or the standing re
 what Claude does, and the last number goes up for wording, documentation, tests and fixes that
 do not.
 
+## 0.2.0 (2026-12-17)
+
+- New: Eco-Fable mode, for plans that limit Fable more tightly than the other models. In a Fable
+  session with standing delegation on, small units are delegated too, in one brief, whenever that
+  uses less Fable, even if the total is higher. It is off by default, and only
+  `/ecotier:enable-eco-fable` turns it on. `/ecotier:disable-eco-fable` turns it off.
+- `/ecotier:disable` also removes the Eco-Fable rules file, if there is one.
+- Benchmark: on four small jobs the mode used 27% less Fable (four pairs, every run correct) and
+  took about twice as long. Numbers in `benchmarks/results-eco-fable-2026-12-16.json`.
+- The standing request did not change, so there is no need to run `/ecotier:enable` again.
+
 ## 0.1.1 (2026-12-05)
 
 - README: the install instructions recommend turning on auto-update for the marketplace, because

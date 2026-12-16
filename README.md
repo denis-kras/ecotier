@@ -33,7 +33,7 @@ Mythos and Fable cost the same per token, so they count as one tier. A Mythos se
 
 Nothing on its own. The repository is Markdown, a manifest and one Python script. There are no hooks and no MCP servers. The script runs only when you type `/ecotier:report`. Nothing in the plugin makes network access or collects data. It only selects a model for Claude Code's own Agent tool. It does not proxy or redirect requests to any service.
 
-It has five commands, and each runs only when you type it. `/ecotier:enable` writes one file: your rules file, described under Install. `/ecotier:disable` deletes that same file. `/ecotier:off` and `/ecotier:on` pause and resume standing delegation in the current session and change no file. `/ecotier:report` runs `scripts/report.py`, which reads the current session's transcript on your machine and prints a table; it writes nothing.
+It has seven commands, and each runs only when you type it. `/ecotier:enable` writes one file: your rules file, described under Install. `/ecotier:disable` deletes that same file, and the Eco-Fable file if there is one. `/ecotier:enable-eco-fable` and `/ecotier:disable-eco-fable` write and delete one small rules file, `~/.claude/rules/ecotier-eco-fable.md`. `/ecotier:off` and `/ecotier:on` pause and resume standing delegation in the current session and change no file. `/ecotier:report` runs `scripts/report.py`, which reads the current session's transcript on your machine and prints a table; it writes nothing.
 
 ## What it does not do
 
@@ -132,7 +132,7 @@ Claude Code treats files under `~/.claude` as sensitive, so it asks you to appro
 - The file is your own instruction to Claude. Read `references/standing-request.md` first to see exactly what you are asking for, and edit your copy if you want it worded differently.
 - You can also create the file by hand: copy `references/standing-request.md` to `~/.claude/rules/ecotier.md` yourself, and delete from the `Models I allow:` line any model you do not want.
 - The file is per machine. Repeat this on each computer where you want standing delegation.
-- To turn it off completely, run `/ecotier:disable`. It removes `~/.claude/rules/ecotier.md` and nothing else; if you edited the file, it shows you the difference and asks first. Standing delegation stops in that session straight away and in every new session. The skill stays installed. Run `/ecotier:enable` to turn it back on.
+- To turn it off completely, run `/ecotier:disable`. It removes `~/.claude/rules/ecotier.md` and the Eco-Fable file, if there is one; if you edited the file, it shows you the difference and asks first. Standing delegation stops in that session straight away and in every new session. The skill stays installed. Run `/ecotier:enable` to turn it back on.
 
 ### Pause it in one session
 
@@ -155,6 +155,18 @@ To pause it for a single request, type the request after the command:
 ```
 
 Standing delegation applies again from your next message. These commands change no file and affect only the session you run them in. Only you can run them; Claude cannot switch them on its own. A paused session may forget the pause if the conversation gets long enough to be compacted, so run `/ecotier:off` again if you see it delegating.
+
+### Save Fable usage (optional)
+
+Some plans limit Fable more tightly than the other models. On Max plans, for example, Fable can use up to 50% of the weekly limit (checked 2026-12-16). If you reach that limit first, run:
+
+```
+/ecotier:enable-eco-fable
+```
+
+In a Fable session, Claude then also delegates small units, grouped into one brief, whenever that uses less Fable, even if the total is higher. The mode is off by default, and only this command turns it on. It needs standing delegation, does nothing in sessions on other models, and stays on until you run `/ecotier:disable-eco-fable`. The other models draw on the same weekly total, so it does not help if you reach that first.
+
+Measured on 2026-12-16 on one task of four small jobs, four pairs: 27% less Fable, 4% lower total cost, about twice as slow, every run correct.
 
 ## Updates
 
@@ -233,8 +245,10 @@ Start a new session and ask: "what's your model routing policy?" With the rules 
 - `commands/enable.md`: the `/ecotier:enable` command.
 - `commands/disable.md`: the `/ecotier:disable` command.
 - `commands/off.md`, `commands/on.md`: the per-session pause and resume commands.
+- `commands/enable-eco-fable.md`, `commands/disable-eco-fable.md`: the commands that turn Eco-Fable mode on and off.
+- `references/eco-fable.md`: the text that `/ecotier:enable-eco-fable` copies into its rules file.
 - `commands/report.md`: the `/ecotier:report` command.
-- `tests/test_report.py`: tests for the report script. `tests/test_version.py`: checks that the version in `plugin.json` is the newest entry in `CHANGELOG.md`. Run both with `python -m pytest tests`.
+- `tests/test_report.py`: tests for the report script. `tests/test_version.py`: checks that the version in `plugin.json` is the newest entry in `CHANGELOG.md`. `tests/test_eco_fable.py`: checks that only its own command turns Eco-Fable mode on. Run them all with `python -m pytest tests`.
 - `benchmarks/`: three benchmark tasks of delegation on against off, their results, and a corpus of 166 small test modules (1.7 MB). Not used at runtime.
 - `scripts/report.py`: the report script. Python standard library only; reads local transcripts, no network access.
 - `.claude-plugin/plugin.json`: the plugin manifest.

@@ -488,6 +488,25 @@ sessions had 0, 0, 22 and 0; the one with 22 was the dearest of its four ($3.88 
 to $3.51). The refusals therefore cost the delegating side slightly more, and the 52% figure is
 not flattered by them. Runs from 2026-12-02 on use the wide list and had no refusals.
 
+## Eco-Fable mode, 2026-12-16
+
+Eco-Fable mode delegates small units too, when that uses less Fable. The four-job task was run in
+the clean setup, two sessions per seed. Both sides had the standing request; "on" added
+`references/eco-fable.md`. The runs used Claude Code 2.1.350, so compare them with each other and
+not with the earlier tables.
+
+| | Seed 1 | Seed 2 | Seed 3 | Seed 4 | Mean | Change |
+|---|---|---|---|---|---|---|
+| Mode off, Fable (also the total) | $0.97 | $0.90 | $0.91 | $0.85 | $0.91 | |
+| Mode on, Fable | $0.73 | $0.72 | $0.61 | $0.60 | $0.67 | −27% |
+| Mode on, total | $0.97 | $0.94 | $0.78 | $0.79 | $0.87 | −4% |
+| Time off, seconds | 59 | 49 | 47 | 47 | | |
+| Time on, seconds | 124 | not usable | 101 | 102 | | |
+
+All eight runs were fully correct. With the mode off nothing was delegated; with it on, each run
+gave all four jobs to one Sonnet subagent. In seed 2 the subagent ran in the background and the
+recorded time leaves out the wait. This is one kind of task and four pairs.
+
 ## Limits
 
 - One machine, four days (2026-11-30 and 2026-12-02 to 2026-12-04), one session model (Fable 5.2,
@@ -556,6 +575,7 @@ instrument and agreed to within a cent on every run.
   exercises with a test nobody can pass.
 - `results-escalation-2026-12-02.json`: the runs with the count-only check, the live sessions
   and the Haiku-or-Sonnet comparison.
+- `results-eco-fable-2026-12-16.json`: the four-job task with Eco-Fable mode on and off.
 
 Four-job task, author's full setup, cost per run for seeds 1 to 4:
 
