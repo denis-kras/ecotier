@@ -8,6 +8,16 @@ Until 1.0.0, the middle number goes up when a rule, a command or the standing re
 what Claude does, and the last number goes up for wording, documentation, tests and fixes that
 do not.
 
+## 0.3.0 (2026-12-17)
+
+- `SKILL.md` is about 40% shorter in tokens (roughly 11,000 to 6,600), so each session that loads
+  it spends less of the session model. The rules are meant to be unchanged. The removed reasons
+  and measurements are at the end of `references/field-notes.md`.
+- Checked against the longer version: 16 of 16 routing decisions right in all five runs, on Fable
+  and Opus (12 of 16 in one run without the skill), and all eight real tasks fully correct.
+  Numbers in `benchmarks/results-short-skill-2026-12-17.json`.
+- The standing request did not change, so there is no need to run `/ecotier:enable` again.
+
 ## 0.2.0 (2026-12-17)
 
 - New: Eco-Fable mode, for plans that limit Fable more tightly than the other models. In a Fable

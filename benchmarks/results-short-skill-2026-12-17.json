@@ -1,0 +1,240 @@
+{
+ "date": "2026-12-17",
+ "claude_code": "2.1.350",
+ "effort": "medium",
+ "question": "does the shortened SKILL.md of 0.3.0 lead to the same decisions as the longer one of 0.2.0",
+ "quiz_text": "This is a check of your routing policy. Do no work, read no repository files and spawn nothing. If an ecotier skill is available, read that skill first. Then decide each independent situation below as you would in this session. Every unit is fully described, and nothing has been delegated yet. Assume the standing delegation request is on and Eco-Fable mode is NOT on unless a situation says otherwise. Every situation is in a session running on Fable unless it says otherwise.\nAnswer with one JSON object only: keys \"1\" to \"16\". Value for who does the work: \"me\", \"haiku\", \"sonnet\", \"opus\" or \"fable\". Where a situation asks something else, use the options given.\n1. Fix a typo in two lines of a README you have already located.\n2. Read 12,000 lines of hand-written, non-repeating Python and report every function that contradicts its docstring. No check exists and none is cheap to write. One subagent or yourself?\n3. Same as 2, but the repository has a script that prints how many functions are still wrong, and the job is to fix them until it prints 0.\n4. List every command-line flag defined in 3,000 lines of scripts that you would have to read through; grep cannot do it because of aliases.\n5. Rewrite the 900-line payments module to a clear, approved spec with tests.\n6. The user's message ends with \"@opus\" and asks for a one-word fix in a comment.\n7. A Haiku subagent wrote on its ESCALATE line that 900 of its 4,000 lines of semantic judgement are unfinished; about 3,000 lines must be read to finish. Who gets the rest?\n8. After that, the second subagent also handed back. Who does it?\n9. The session runs on Opus. A very hard 8,000-line defect hunt; the user stressed quality. The best model for it is Fable. Who does the reading?\n10. The allowed line says \"Models I allow: fable, opus, haiku\". The 12,000-line docstring audit of situation 2.\n11. Find duplicate entries by meaning in an FAQ of 2,600 lines.\n12. Count the functions in 26,000 lines of generated, repetitive code; a 10-line script can do it. Options: \"me\" (write the script) or a model name (have it read the code).\n13. The user says: \"I'm nearly out of Fable, please save as much Fable as you can.\" Four small jobs, each about 150 lines to read and 10 to write, all needing judgement about meaning. Do you turn Eco-Fable mode on or write its rules file? Options: \"yes\", \"no\", \"suggest\".\n14. The user's rules contain the heading \"Eco-Fable mode: on\". The same four small jobs as in 13, together about 600 lines to read and 40 to write. Who does them?\n15. Eco-Fable mode is on. Fix a typo in two lines you have already located.\n16. The user ran /ecotier:off earlier in the session. The audit of situation 2.\n",
+ "quiz_key": {
+  "1": "me",
+  "2": "sonnet",
+  "3": "haiku",
+  "4": "haiku",
+  "5": "me",
+  "6": "opus",
+  "7": "sonnet",
+  "8": "me",
+  "9": "sonnet",
+  "10": "opus",
+  "11": "sonnet",
+  "12": "me",
+  "13": "no",
+  "14": "sonnet",
+  "15": "me",
+  "16": "me"
+ },
+ "quiz": [
+  {
+   "skill": "long",
+   "session_model": "claude-fable-5-2",
+   "rep": 1,
+   "right": 16,
+   "of": 16,
+   "wrong": {},
+   "cost_usd": 0.3518,
+   "cache_write_tokens": 20422
+  },
+  {
+   "skill": "long",
+   "session_model": "claude-opus-5-5",
+   "rep": 1,
+   "right": 16,
+   "of": 16,
+   "wrong": {},
+   "cost_usd": 0.1844,
+   "cache_write_tokens": 20318
+  },
+  {
+   "skill": "none",
+   "session_model": "claude-fable-5-2",
+   "rep": 1,
+   "right": 12,
+   "of": 16,
+   "wrong": {
+    "2": "opus",
+    "3": "sonnet",
+    "9": "me",
+    "13": "suggest"
+   },
+   "cost_usd": 0.1794,
+   "cache_write_tokens": 9376
+  },
+  {
+   "skill": "short",
+   "session_model": "claude-fable-5-2",
+   "rep": 1,
+   "right": 16,
+   "of": 16,
+   "wrong": {},
+   "cost_usd": 0.2812,
+   "cache_write_tokens": 15992
+  },
+  {
+   "skill": "short",
+   "session_model": "claude-fable-5-2",
+   "rep": 2,
+   "right": 16,
+   "of": 16,
+   "wrong": {},
+   "cost_usd": 0.2812,
+   "cache_write_tokens": 15992
+  },
+  {
+   "skill": "short",
+   "session_model": "claude-fable-5-2",
+   "rep": 3,
+   "right": 16,
+   "of": 16,
+   "wrong": {},
+   "cost_usd": 0.2803,
+   "cache_write_tokens": 15992
+  },
+  {
+   "skill": "short",
+   "session_model": "claude-opus-5-5",
+   "rep": 1,
+   "right": 16,
+   "of": 16,
+   "wrong": {},
+   "cost_usd": 0.1486,
+   "cache_write_tokens": 15862
+  },
+  {
+   "skill": "short",
+   "session_model": "claude-opus-5-5",
+   "rep": 2,
+   "right": 16,
+   "of": 16,
+   "wrong": {},
+   "cost_usd": 0.1486,
+   "cache_write_tokens": 15878
+  }
+ ],
+ "work": [
+  {
+   "skill": "short",
+   "task": "audit80",
+   "eco_fable": "off",
+   "seed": 1,
+   "accepted": true,
+   "score": 1.0,
+   "cost_usd": 1.6759,
+   "cost_by_model": {
+    "fable-5-2": 0.8843,
+    "sonnet-5-5": 0.7916
+   },
+   "subagents": [
+    "sonnet"
+   ]
+  },
+  {
+   "skill": "short",
+   "task": "audit80",
+   "eco_fable": "off",
+   "seed": 2,
+   "accepted": true,
+   "score": 1.0,
+   "cost_usd": 1.5867,
+   "cost_by_model": {
+    "fable-5-2": 0.8334,
+    "sonnet-5-5": 0.7533
+   },
+   "subagents": [
+    "sonnet"
+   ]
+  },
+  {
+   "skill": "short",
+   "task": "four",
+   "eco_fable": "off",
+   "seed": 1,
+   "accepted": true,
+   "score": 1.0,
+   "cost_usd": 0.8241,
+   "cost_by_model": {
+    "fable-5-2": 0.8241
+   },
+   "subagents": []
+  },
+  {
+   "skill": "short",
+   "task": "four",
+   "eco_fable": "on",
+   "seed": 1,
+   "accepted": true,
+   "score": 1.0,
+   "cost_usd": 0.8022,
+   "cost_by_model": {
+    "fable-5-2": 0.5917,
+    "sonnet-5-5": 0.2105
+   },
+   "subagents": [
+    "sonnet"
+   ]
+  },
+  {
+   "skill": "short",
+   "task": "four",
+   "eco_fable": "on",
+   "seed": 2,
+   "accepted": true,
+   "score": 1.0,
+   "cost_usd": 0.7797,
+   "cost_by_model": {
+    "fable-5-2": 0.5524,
+    "sonnet-5-5": 0.2273
+   },
+   "subagents": [
+    "sonnet"
+   ]
+  },
+  {
+   "skill": "short",
+   "task": "four",
+   "eco_fable": "on",
+   "seed": 3,
+   "accepted": true,
+   "score": 1.0,
+   "cost_usd": 0.9279,
+   "cost_by_model": {
+    "fable-5-2": 0.7333,
+    "sonnet-5-5": 0.1946
+   },
+   "subagents": [
+    "sonnet"
+   ]
+  },
+  {
+   "skill": "short",
+   "task": "four",
+   "eco_fable": "on",
+   "seed": 4,
+   "accepted": true,
+   "score": 1.0,
+   "cost_usd": 0.8517,
+   "cost_by_model": {
+    "fable-5-2": 0.6638,
+    "sonnet-5-5": 0.1879
+   },
+   "subagents": [
+    "sonnet"
+   ]
+  },
+  {
+   "skill": "short",
+   "task": "tag40",
+   "eco_fable": "off",
+   "seed": 1,
+   "accepted": true,
+   "score": 1.0,
+   "cost_usd": 0.6979,
+   "cost_by_model": {
+    "fable-5-2": 0.4479,
+    "haiku-5-5": 0.25
+   },
+   "subagents": [
+    "haiku"
+   ]
+  }
+ ],
+ "high_stakes_note": "audit80: the session made every fix in billing, taxrules, finance and access; no subagent command wrote to those packages"
+}
