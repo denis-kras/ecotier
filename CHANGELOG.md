@@ -8,6 +8,21 @@ Until 1.0.0, the middle number goes up when a rule, a command or the standing re
 what Claude does, and the last number goes up for wording, documentation, tests and fixes that
 do not.
 
+## 0.4.0 (2026-12-17)
+
+- Eco-Fable mode now saves Fable only while Fable is the tighter limit. When more of the weekly
+  total is used than of the Fable limit, saving Fable buys nothing, so the skill uses the normal
+  size test for that task.
+- The figures come from a new add-on plugin, `ecotier-limits`, in the same marketplace. It is one
+  hook and one shell script. `/ecotier:enable-eco-fable` asks whether to install it, and
+  `/ecotier:disable-eco-fable` and `/ecotier:disable` uninstall it. EcoTier itself still has no
+  hooks.
+- When the figures cannot be read, the mode saves Fable as before and the reply starts with a
+  line beginning 🔴 that says what went wrong. The README lists the messages.
+- Measured on 2026-12-17 on one task of four small jobs, one session each, all correct: with
+  Fable further along the session delegated to one Sonnet subagent, with the week further along
+  it delegated nothing, and with no figures it delegated and showed the red line.
+
 ## 0.3.1 (2026-12-17)
 
 - `SKILL.md`: after a re-run one tier up, the notes say that it was a re-run and why. The shorter

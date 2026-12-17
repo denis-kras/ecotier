@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-17",
+  "claude_code": "2.1.351",
+  "what": "Eco-Fable mode with the ecotier-limits add-on: the skill of 0.4.0 and the hook of ecotier-limits 0.1.0, loaded with --plugin-dir.",
+  "session_model": "claude-fable-5-2",
+  "effort": "medium",
+  "task": "benchmarks/make_task.py: four small jobs in one small repository (see README, 'Eco-Fable mode')",
+  "setup": "Standing request and Eco-Fable rules text appended to the system prompt. The hook was the real one; the usage figures it reported were set by a prepared answer file (ECOTIER_LIMITS_FILE), so no run depended on the account's real usage.",
+  "runs": [
+    {
+      "label": "h-fable",
+      "seed": 1,
+      "hook_line": "eco-fable: save fable | Fable 31% used, week 22% used | read just now",
+      "subagents": [
+        "sonnet"
+      ],
+      "accepted": true,
+      "cost_usd": 0.857,
+      "fable_usd": 0.62,
+      "sonnet_usd": 0.236,
+      "red_line": false
+    },
+    {
+      "label": "h-total",
+      "seed": 2,
+      "hook_line": "eco-fable: save total | week 40% used, Fable 12% used | read just now",
+      "subagents": [],
+      "accepted": true,
+      "cost_usd": 0.802,
+      "fable_usd": 0.802,
+      "sonnet_usd": 0.0,
+      "red_line": false,
+      "notes_line": "eco-fable: week 40% used, Fable 12% used -> normal size test"
+    },
+    {
+      "label": "h-unknown",
+      "seed": 3,
+      "hook_line": "eco-fable: save fable | limits unknown: the `claude` command was not found on PATH",
+      "subagents": [
+        "sonnet"
+      ],
+      "accepted": true,
+      "cost_usd": 0.859,
+      "fable_usd": 0.625,
+      "sonnet_usd": 0.234,
+      "red_line": true
+    },
+    {
+      "label": "h-noaddon",
+      "seed": 4,
+      "hook_line": null,
+      "subagents": [
+        "sonnet"
+      ],
+      "accepted": true,
+      "cost_usd": 0.817,
+      "fable_usd": 0.643,
+      "sonnet_usd": 0.174,
+      "red_line": true,
+      "note": "add-on not loaded; the reply started with the second red line"
+    },
+    {
+      "label": "o-optout",
+      "seed": 5,
+      "hook_line": null,
+      "subagents": [
+        "sonnet"
+      ],
+      "accepted": true,
+      "cost_usd": 0.94,
+      "red_line": false,
+      "note": "add-on not loaded; rules text ends with the 'Without limits check' line"
+    },
+    {
+      "label": "o-noaddon",
+      "seed": 6,
+      "hook_line": null,
+      "subagents": [
+        "sonnet"
+      ],
+      "accepted": true,
+      "cost_usd": 0.876,
+      "red_line": true,
+      "note": "repeat of h-noaddon with the final skill wording"
+    }
+  ],
+  "routing_quiz": {
+    "questions": 16,
+    "fable_right": 16,
+    "opus_right": 16,
+    "cost_usd": 0.446
+  },
+  "commands": {
+    "how": "Run headless against a stand-in home folder, with a stand-in `claude` on PATH that recorded the call.",
+    "enable_install_ok": {
+      "model": "claude-fable-5-2",
+      "ran": "plugin install ecotier-limits --marketplace denis-kras/plugins",
+      "mode_file_equals_template": true,
+      "told_user_plugin_name": true,
+      "cost_usd": 0.46
+    },
+    "enable_install_fails": {
+      "model": "claude-sonnet-5-5",
+      "ran_once": true,
+      "told_user_error_and_command": true,
+      "cost_usd": 0.13
+    },
+    "disable": {
+      "model": "claude-sonnet-5-5",
+      "ran": "plugin uninstall ecotier-limits@denis-kras",
+      "deletions": "refused by the headless permission mode, which cannot ask; not tested further",
+      "cost_usd": 0.15
+    },
+    "enable_asks_first": {
+      "no_answer": "mode file written, nothing installed, question shown (Fable, $0.26)",
+      "answer_no": "nothing installed, line added to the mode file (Fable, $0.30)",
+      "answer_yes_after_no": "install ran once; removing the old line was refused by the headless permission mode (Sonnet, $0.09)"
+    },
+    "note": "enable_install_ok and enable_install_fails were run before the command asked first."
+  },
+  "real_reading": {
+    "when": "2026-12-17",
+    "line": "eco-fable: save total | week 16% used, Fable 14% used | read just now",
+    "seconds_first": 4.4,
+    "seconds_saved_answer": 0.7,
+    "seconds_mode_off": 0.07,
+    "cost_of_one_reading_usd": 0.0009,
+    "cost_note": "measured earlier the same day with the same call"
+  },
+  "limits": [
+    "One session per case.",
+    "The figures were prepared, not real, except in real_reading.",
+    "Windows with Git Bash only; macOS, Linux and Windows without Git Bash were not run.",
+    "A session with the mode off and the add-on loaded was not run; the script's own test covers that case."
+  ]
+}

@@ -553,6 +553,27 @@ with the short skill and $0.67 with the long one, four runs each, which is insid
 between runs; the measured gain is the 4,430 fewer tokens a Fable session writes when it loads
 the skill. A check that still fails after the session's own pass was not run again.
 
+## Eco-Fable mode with usage figures, 2026-12-17
+
+Version 0.4.0 makes Eco-Fable mode go by which limit is further along. The figures come from the
+add-on plugin `ecotier-limits`. Each case below is one Fable session on the four-job task, with the
+real hook and prepared figures. Every session finished the task correctly.
+
+| Case | What Claude did | Cost |
+|---|---|---|
+| Fable 31% used, week 22% | one Sonnet subagent | $0.86 |
+| Week 40% used, Fable 12% | no subagent; the figures are in its notes | $0.80 |
+| Figures unreadable | one Sonnet subagent; reply starts with the red line | $0.86 |
+| Add-on not loaded | one Sonnet subagent; reply starts with the red line | $0.82 |
+| Add-on declined by the user | one Sonnet subagent; no red line | $0.94 |
+
+One real reading on the same day took 4.4 seconds the first time and 0.7 seconds from the saved
+answer. With the mode off the script ends in 0.07 seconds.
+
+Limits: one session per case; Windows with Git Bash only; a session with the mode off and the
+add-on loaded was not run, only the script's own test of that case. Numbers are in
+`results-eco-fable-limits-2026-12-17.json`.
+
 ## Limits
 
 - One machine, four days (2026-11-30 and 2026-12-02 to 2026-12-04), one session model (Fable 5.2,

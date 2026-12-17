@@ -1,4 +1,5 @@
 """Eco-Fable mode is off by default, and only the user's own /ecotier:enable-eco-fable turns it on."""
+import json
 import pathlib
 import re
 
@@ -39,3 +40,52 @@ def test_skill_forbids_turning_the_mode_on_any_other_way():
     skill = " ".join(text("SKILL.md").split())
     assert "Only the user's own `/ecotier:enable-eco-fable` turns it on." in skill
     assert "Never write that file yourself outside that command" in skill
+
+
+ADDON = "ecotier-limits"
+
+
+def test_the_plugin_itself_has_no_hooks():
+    assert not (ROOT / "hooks").exists()
+    assert "hooks" not in json.loads(text(".claude-plugin/plugin.json"))
+
+
+def test_the_enable_command_installs_the_add_on_and_names_it_to_the_user():
+    command = text("commands/enable-eco-fable.md")
+    assert "`claude plugin install %s --marketplace denis-kras/plugins`" % ADDON in command
+    flat = " ".join(command.split())
+    assert "that the plugin `%s` is installed" % ADDON in flat
+    assert "Ask the user whether to install the add-on plugin `%s`, and wait for the answer." % ADDON in flat
+    assert flat.index("Ask the user whether to install") < flat.index("`claude plugin install")
+
+
+def test_saying_no_is_recorded_on_one_line_that_every_command_and_the_skill_know():
+    start = "- Without limits check:"
+    for path in ("SKILL.md", "commands/enable-eco-fable.md", "commands/disable-eco-fable.md", "commands/disable.md"):
+        assert start in text(path), path
+    assert start not in text("references/eco-fable.md")
+    assert ADDON in front_matter("commands/enable-eco-fable.md")
+
+
+def test_both_disable_commands_uninstall_the_add_on():
+    for name in ("disable-eco-fable", "disable"):
+        assert "`claude plugin uninstall %s@denis-kras`" % ADDON in " ".join(text("commands/%s.md" % name).split()), name
+
+
+def test_no_other_command_installs_anything():
+    for path in (ROOT / "commands").glob("*.md"):
+        if path.name != "enable-eco-fable.md":
+            assert "plugin install" not in path.read_text(encoding="utf-8"), path.name
+
+
+def test_skill_shows_a_red_line_when_the_limits_are_unknown_or_the_add_on_is_silent():
+    skill = " ".join(text("SKILL.md").split())
+    assert "🔴 ecotier: could not read your usage limits: <reason>." in skill
+    assert "🔴 ecotier: the ecotier-limits plugin gave no usage figures" in skill
+    assert "`save total`" in skill and "`save fable`" in skill
+
+
+def test_readme_names_the_add_on_and_explains_the_red_line():
+    readme = text("README.md")
+    assert ADDON in readme
+    assert "🔴" in readme

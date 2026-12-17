@@ -64,6 +64,22 @@ yourself outside that command, never infer the mode from a message about saving 
 suggest it. It acts only in a Fable session with standing delegation on and not paused.
 Otherwise skip this section.
 
+**Which limit is tighter.** The add-on plugin `ecotier-limits` puts a line starting `eco-fable:`
+into the context with each of the user's prompts. Go by the newest one:
+
+- `save total`: more of the weekly total is used than of the Fable limit, so saving Fable buys
+  nothing. Skip the rest of this section and use the normal size test. Put this line in your
+  notes: `↳ eco-fable: week N% used, Fable M% used → normal size test`.
+- `save fable`: go on with this section.
+- `limits unknown: <reason>`: go on with this section. **Start your final reply for the task with
+  this line, in full:** `🔴 ecotier: could not read your usage limits: <reason>. Eco-Fable mode is
+  saving Fable, as it does without them.`
+- No such line, and the user's Eco-Fable rules file has a line starting `- Without limits check:`:
+  the user chose to run without the plugin. Go on with this section and add nothing to the reply.
+- No such line otherwise: go on with this section. **Start your final reply for the task with
+  this line:** `🔴 ecotier: the ecotier-limits plugin gave no usage figures, so Eco-Fable mode is
+  saving Fable. Check that it is installed and enabled.`
+
 The test becomes **"does delegating use less Fable?"** The subagent's own tokens do not count;
 your brief, its report and your check do.
 

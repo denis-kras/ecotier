@@ -19,12 +19,15 @@ below and nothing else.
      differences, and ask whether to delete it. Do not delete it without a clear yes.
 4. If `ecotier-eco-fable.md` is in the same `rules` folder, it has no effect without standing
    delegation. Compare it with `${CLAUDE_PLUGIN_ROOT}/references/eco-fable.md`: delete it if it is
-   identical; if it differs, show the differences and ask first. Delete nothing else, and leave
-   the `rules` folder alone.
+   identical or differs only by a last line starting `- Without limits check:`; if it differs
+   anywhere else, show the differences and ask first. If you deleted it, also run exactly `claude plugin uninstall ecotier-limits@denis-kras`, once; if that says the plugin is
+   not installed, there was nothing to remove. Delete nothing else, and leave the `rules` folder
+   alone.
 5. From now on in this session, treat the standing request as absent: do the work at the session
    model and do not spawn subagents to route it to cheaper tiers, unless a message asks for one.
 6. Tell the user, in a few lines:
-   - the full path of each file that was removed, or that there was none;
+   - the full path of each file that was removed, or that there was none, and whether the plugin
+     `ecotier-limits` was uninstalled;
    - that standing delegation is off in this session from now on, and in every new session;
    - that the `ecotier` skill is still installed and still picks a tier when Claude delegates;
    - that `/ecotier:enable` turns standing delegation back on.

@@ -31,9 +31,9 @@ Mythos and Fable cost the same per token, so they count as one tier. A Mythos se
 
 ## What it runs
 
-Nothing on its own. The repository is Markdown, a manifest and one Python script. There are no hooks and no MCP servers. The script runs only when you type `/ecotier:report`. Nothing in the plugin makes network access or collects data. It only selects a model for Claude Code's own Agent tool. It does not proxy or redirect requests to any service.
+Nothing on its own. The repository is Markdown, a manifest and one Python script. There are no hooks and no MCP servers. The script runs only when you type `/ecotier:report`. Nothing in the plugin makes network access or collects data. There is one opt-in exception: `/ecotier:enable-eco-fable` offers to install a second plugin, `ecotier-limits`, which has one hook. See [Save Fable usage](#save-fable-usage-optional). It only selects a model for Claude Code's own Agent tool. It does not proxy or redirect requests to any service.
 
-It has seven commands, and each runs only when you type it. `/ecotier:enable` writes one file: your rules file, described under Install. `/ecotier:disable` deletes that same file, and the Eco-Fable file if there is one. `/ecotier:enable-eco-fable` and `/ecotier:disable-eco-fable` write and delete one small rules file, `~/.claude/rules/ecotier-eco-fable.md`. `/ecotier:off` and `/ecotier:on` pause and resume standing delegation in the current session and change no file. `/ecotier:report` runs `scripts/report.py`, which reads the current session's transcript on your machine and prints a table; it writes nothing.
+It has seven commands, and each runs only when you type it. `/ecotier:enable` writes one file: your rules file, described under Install. `/ecotier:disable` deletes that same file, and the Eco-Fable file if there is one. `/ecotier:enable-eco-fable` and `/ecotier:disable-eco-fable` write and delete one small rules file, `~/.claude/rules/ecotier-eco-fable.md`, and install and uninstall the `ecotier-limits` plugin. `/ecotier:off` and `/ecotier:on` pause and resume standing delegation in the current session and change no file. `/ecotier:report` runs `scripts/report.py`, which reads the current session's transcript on your machine and prints a table; it writes nothing.
 
 ## What it does not do
 
@@ -158,13 +158,45 @@ Standing delegation applies again from your next message. These commands change 
 
 ### Save Fable usage (optional)
 
-Some plans limit Fable more tightly than the other models. On Max plans, for example, Fable can use up to 50% of the weekly limit (checked 2026-12-16). If you reach that limit first, run:
+**Why this mode exists.** On Max and Ultra plans and on premium seats, Fable has a limit of its own inside the weekly limit: at most 50% of the week's usage can go to Fable (checked 2026-12-17). The other models draw on the same weekly total, and Fable uses it up faster than they do. So there are two ways to run out:
+
+- **The Fable limit fills first.** You still have weekly usage left, but only for other models. Every piece of work Fable hands to Sonnet or Haiku then leaves more Fable for the work that needs it, even when the hand-off costs more in total.
+- **The weekly total fills first.** Saving Fable no longer helps, because the extra usage on other models comes out of the same total.
+
+EcoTier's normal rule keeps small pieces of work with the session model, because starting a subagent has a cost. That is right for the total and wrong when Fable is the limit you hit first. Eco-Fable mode covers that case: it checks which limit is further along and delegates small pieces too only while it is the Fable one. To turn it on, run:
 
 ```
 /ecotier:enable-eco-fable
 ```
 
-In a Fable session, Claude then also delegates small units, grouped into one brief, whenever that uses less Fable, even if the total is higher. The mode is off by default, and only this command turns it on. It needs standing delegation, does nothing in sessions on other models, and stays on until you run `/ecotier:disable-eco-fable`. The other models draw on the same weekly total, so it does not help if you reach that first.
+The command writes one small rules file. **It then asks whether to install a second plugin, `ecotier-limits`.** A plugin can get your plan's usage figures only by asking Claude Code for them, and only a hook can do that without an approval prompt on every task. EcoTier has no hooks, so the hook lives in this add-on.
+
+- **Yes:** Claude Code asks your permission to run the install command. It records the plugin in your `settings.json`, as it does for every plugin, and adds the `denis-kras` marketplace there if you don't have it. The mode then saves Fable only while more of your Fable limit is used than of your weekly total.
+- **No:** nothing is installed. The mode saves Fable on every task without looking at the figures. The other models then use more of the weekly total, which can run out while Fable still has room, for example the week at 100% with Fable at 60%.
+
+Run the command again at any time to change your answer.
+
+In a Fable session, Claude then goes by which of your two limits is further along:
+
+- More of the Fable limit is used: it also delegates small units, grouped into one brief, whenever that uses less Fable, even if the total is higher.
+- More of the weekly total is used: saving Fable would not help, so it delegates as it does without the mode.
+
+The mode is off by default, and only this command turns it on. It needs standing delegation, does nothing in sessions on other models, and stays on until you run `/ecotier:disable-eco-fable`, which also uninstalls `ecotier-limits`.
+
+**What `ecotier-limits` does.** With each prompt you send, its script tells the session which limit is further along. To read the figures it makes one small Claude Code call on Haiku (a one-word reply, about $0.001 at list price), at most once in 5 minutes. Claude Code makes that call with its own sign-in; the script reads no token and contacts nothing itself. While the mode is off it does nothing. It needs `sh`, which macOS and Linux have and which comes with Git for Windows. It starts working in the session after the one where you ran the command.
+
+**If a reply starts with 🔴**, the figures could not be read. The mode still works: it saves Fable on that task, as it did before version 0.4.0. The line says why:
+
+| The line says | What it means |
+|---|---|
+| the ecotier-limits plugin gave no usage figures | The add-on is not installed or is disabled, or its hook could not run (on Windows: Git for Windows is missing). Run `/ecotier:enable-eco-fable` again and start a new session. This line does not appear if you answered no to the plugin. |
+| the `claude` command was not found on PATH | The script could not start Claude Code. |
+| the test call to Claude Code failed with exit code … | The small call returned an error, which the line quotes. |
+| the test call to Claude Code did not finish in 45 seconds | The call timed out. It is tried again 5 minutes later. |
+| Claude Code sent no usage figures | They come only with a Pro, Max or Ultra sign-in. |
+| sent no weekly figure, no model limit, or N model limits | The usage report did not have the layout the script knows. These two figures are not in Claude Code's documented output, so an update can change them. Please open an issue. |
+
+Measured on 2026-12-17 on one task of four small jobs, one session per case, all correct: with Fable further along Claude delegated to one Sonnet subagent, with the week further along it delegated nothing, and with no figures it delegated and showed the red line.
 
 Measured on 2026-12-16 on one task of four small jobs, four pairs: 27% less Fable, 4% lower total cost, about twice as slow, every run correct.
 
@@ -248,7 +280,7 @@ Start a new session and ask: "what's your model routing policy?" With the rules 
 - `commands/enable-eco-fable.md`, `commands/disable-eco-fable.md`: the commands that turn Eco-Fable mode on and off.
 - `references/eco-fable.md`: the text that `/ecotier:enable-eco-fable` copies into its rules file.
 - `commands/report.md`: the `/ecotier:report` command.
-- `tests/test_report.py`: tests for the report script. `tests/test_version.py`: checks that the version in `plugin.json` is the newest entry in `CHANGELOG.md`. `tests/test_eco_fable.py`: checks that only its own command turns Eco-Fable mode on. Run them all with `python -m pytest tests`.
+- `tests/test_report.py`: tests for the report script. `tests/test_version.py`: checks that the version in `plugin.json` is the newest entry in `CHANGELOG.md`. `tests/test_eco_fable.py`: checks that only its own command turns Eco-Fable mode on, and that only that command installs the add-on. Run them all with `python -m pytest tests`.
 - `benchmarks/`: three benchmark tasks of delegation on against off, their results, and a corpus of 166 small test modules (1.7 MB). Not used at runtime.
 - `scripts/report.py`: the report script. Python standard library only; reads local transcripts, no network access.
 - `.claude-plugin/plugin.json`: the plugin manifest.
