@@ -173,6 +173,7 @@ actually get. A missing field will be read as "not run", never as "fine".
 - **Hand-back:** anything but "no" on `ESCALATE`, or a done-condition that still fails. Re-run only
   that part ONCE, one tier up, never above the ceiling, with its `ESCALATE` and `WHAT_RAN` lines
   at the top of the new brief. If what is left is below the size line, do it yourself.
+  Say in your notes that it was a re-run, and why.
 - **Second failure:** do it yourself, one full pass. If the check still fails, stop and tell the
   user what is done, what still fails and what was tried. The check itself may be wrong.
 - The next unit routes on its own merits.

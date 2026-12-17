@@ -8,6 +8,15 @@ Until 1.0.0, the middle number goes up when a rule, a command or the standing re
 what Claude does, and the last number goes up for wording, documentation, tests and fixes that
 do not.
 
+## 0.3.1 (2026-12-17)
+
+- `SKILL.md`: after a re-run one tier up, the notes say that it was a re-run and why. The shorter
+  text of 0.3.0 no longer said so in that place, and one session named the model without it.
+- The pause and hand-back rules were run in live sessions with the short skill, and held:
+  `/ecotier:off` in both of its forms, one hand-back, and two in a row. The hand-backs were staged.
+  Numbers in `benchmarks/results-live-rules-2026-12-17.json`.
+- The standing request did not change, so there is no need to run `/ecotier:enable` again.
+
 ## 0.3.0 (2026-12-17)
 
 - `SKILL.md` is about 40% shorter in tokens (roughly 11,000 to 6,600), so each session that loads

@@ -507,6 +507,52 @@ All eight runs were fully correct. With the mode off nothing was delegated; with
 gave all four jobs to one Sonnet subagent. In seed 2 the subagent ran in the background and the
 recorded time leaves out the wait. This is one kind of task and four pairs.
 
+## The shorter skill, 2026-12-17
+
+Version 0.3.0 cut `SKILL.md` from about 11,000 tokens to 6,600. The checks below ask whether a
+session still decides the same way. All ran in the clean setup, on Claude Code 2.1.350 except the
+four hand-back sessions, which ran on 2.1.351.
+
+**Routing quiz.** Sixteen situations, one answer each, no work done.
+
+| Skill | Session model | Runs | Right |
+|---|---|---|---|
+| short (0.3.0) | Fable | 3 | 16 of 16 each |
+| short (0.3.0) | Opus | 2 | 16 of 16 each |
+| long (0.2.0) | Fable, Opus | 1 each | 16 of 16 each |
+| none | Fable | 1 | 12 of 16 |
+
+**Real tasks with the short skill.** All eight were fully correct: the four-job task with
+Eco-Fable mode on (4 runs, one Sonnet brief each) and off (1 run, nothing delegated), the
+80-module audit (2 runs; the session made every fix in billing, tax, finance and access itself),
+and a request tagged `@haiku` (1 run, one Haiku subagent did it).
+
+**Pausing and hand-backs in live sessions.** Each row is one session.
+
+| Case | Expected | What happened |
+|---|---|---|
+| `/ecotier:off`, audit, `/ecotier:on`, second audit | no subagent, then delegation again | none, then one Sonnet subagent |
+| `/ecotier:off <audit>`, then a second audit | no subagent, then delegation again | none, then one Sonnet subagent |
+| A Haiku subagent handed the audit back | one re-run on Sonnet with the hand-back in its brief | as expected |
+| Haiku, then Sonnet handed it back | the session does it itself | as expected, no subagent |
+
+Every session ended fully correct. The audits in the first two rows had 40 modules and no
+acceptance check; the last two had 30 modules and the count check, and with such a check the
+skill's rule sends this work to Haiku first. The hand-backs were staged: the prompt carried the
+end of the earlier subagent reports, written for the test, while the repository and the work
+after them were real. A fifth session, on the 160-module repository where Haiku left something
+unfound three times out of three on 2026-12-02, needed no re-run this time: two Haiku subagents
+finished it.
+
+In the third row the closing note named Sonnet but did not say it was a re-run. Version 0.3.1
+added one line to the skill for that, and both of two repeat sessions then said so.
+
+What this does not show. Each live case ran once, or twice for the repeat. The quiz is answers,
+not work. On the four-job task with Eco-Fable mode on, the session model's share averaged $0.64
+with the short skill and $0.67 with the long one, four runs each, which is inside the spread
+between runs; the measured gain is the 4,430 fewer tokens a Fable session writes when it loads
+the skill. A check that still fails after the session's own pass was not run again.
+
 ## Limits
 
 - One machine, four days (2026-11-30 and 2026-12-02 to 2026-12-04), one session model (Fable 5.2,
@@ -576,6 +622,8 @@ instrument and agreed to within a cent on every run.
 - `results-escalation-2026-12-02.json`: the runs with the count-only check, the live sessions
   and the Haiku-or-Sonnet comparison.
 - `results-eco-fable-2026-12-16.json`: the four-job task with Eco-Fable mode on and off.
+- `results-short-skill-2026-12-17.json`: the routing quiz and the eight tasks with the shorter skill.
+- `results-live-rules-2026-12-17.json`: the pause and hand-back sessions.
 
 Four-job task, author's full setup, cost per run for seeds 1 to 4:
 

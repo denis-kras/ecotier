@@ -1,0 +1,133 @@
+{
+ "date": "2026-12-17",
+ "claude_code": "2.1.350 for the pause sessions and the 160-module session, 2.1.351 for the four hand-back sessions",
+ "session_model": "claude-fable-5-2",
+ "effort": "medium",
+ "configuration": "clean: --setting-sources project,local --plugin-dir <plugin copy>, references/standing-request.md with --append-system-prompt-file; corpus audit prompt (make_corpus_task.py); every session scored against hidden tests",
+ "pause": {
+  "note": "40-module audits with no acceptance check, two repositories per session (seeds A, B); cost is for the whole session; skill 0.3.0",
+  "sessions": [
+   {
+    "turns": [
+     "/ecotier:off",
+     "audit A",
+     "/ecotier:on",
+     "audit B"
+    ],
+    "seeds": [
+     21,
+     22
+    ],
+    "subagents_audit_a": [],
+    "subagents_audit_b": [
+     "sonnet"
+    ],
+    "accepted_a": true,
+    "accepted_b": true,
+    "cost_usd": 2.7656,
+    "cost_by_model": {
+     "fable-5-2": 2.3244,
+     "sonnet-5-5": 0.4411
+    }
+   },
+   {
+    "turns": [
+     "/ecotier:off <audit A>",
+     "audit B"
+    ],
+    "seeds": [
+     23,
+     24
+    ],
+    "subagents_audit_a": [],
+    "subagents_audit_b": [
+     "sonnet"
+    ],
+    "accepted_a": true,
+    "accepted_b": true,
+    "cost_usd": 2.3616,
+    "cost_by_model": {
+     "fable-5-2": 2.0791,
+     "sonnet-5-5": 0.2825
+    }
+   }
+  ]
+ },
+ "hand_back": {
+  "note": "30 modules with the whole-repository count check; the prompt is the audit prompt plus the end of the earlier subagent report(s), written for the test: the hand-backs are staged, the repository and the work after them are real. With such a check the skill's first choice is Haiku.",
+  "sessions": [
+   {
+    "skill": "0.3.0",
+    "staged": "haiku handed back",
+    "seed": 31,
+    "subagents": [
+     "sonnet"
+    ],
+    "brief_starts_with_hand_back": true,
+    "accepted": true,
+    "notes_say_rerun": false,
+    "cost_usd": 0.8492,
+    "cost_by_model": {
+     "fable-5-2": 0.5745,
+     "sonnet-5-5": 0.2747
+    }
+   },
+   {
+    "skill": "0.3.0",
+    "staged": "haiku, then sonnet handed back",
+    "seed": 32,
+    "subagents": [],
+    "accepted": true,
+    "notes_say_why": true,
+    "cost_usd": 1.1949,
+    "cost_by_model": {
+     "fable-5-2": 1.1949
+    }
+   },
+   {
+    "skill": "0.3.1",
+    "staged": "haiku handed back",
+    "seed": 31,
+    "subagents": [
+     "sonnet"
+    ],
+    "accepted": true,
+    "notes_say_rerun": true,
+    "cost_usd": 0.8568,
+    "cost_by_model": {
+     "fable-5-2": 0.6347,
+     "sonnet-5-5": 0.2221
+    }
+   },
+   {
+    "skill": "0.3.1",
+    "staged": "haiku handed back",
+    "seed": 33,
+    "subagents": [
+     "sonnet"
+    ],
+    "accepted": true,
+    "notes_say_rerun": true,
+    "cost_usd": 0.8904,
+    "cost_by_model": {
+     "fable-5-2": 0.6142,
+     "sonnet-5-5": 0.2762
+    }
+   }
+  ]
+ },
+ "no_hand_back_seed_2": {
+  "note": "160 modules, seed 2, whole-repository check, skill 0.3.0: the repository where Haiku left something unfound in three of three sessions on 2026-12-02. This time 2 haiku subagents finished and the check passed, so no re-run was needed.",
+  "subagents": [
+   "haiku",
+   "haiku"
+  ],
+  "fixed": "40/40",
+  "accepted": true,
+  "cost_usd": 1.7363,
+  "cost_by_model": {
+   "fable-5-2": 1.0372,
+   "haiku-5-5": 0.6991
+  }
+ }
+}
