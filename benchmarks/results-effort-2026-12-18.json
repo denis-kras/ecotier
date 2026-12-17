@@ -1,0 +1,559 @@
+{
+ "note": "Effort levels on the 160-module corpus audit, 2026-12-17 and 2026-12-18. Each row is one headless session alone (claude -p --model <model> --effort <effort>), Claude Code 2.1.351, no acceptance check, subagents disallowed, scored with score_corpus.py. 'fully_correct' is the scorer's all-or-nothing verdict; sonnet xhigh seed 2 fixed 40 of 40 and listed one extra function. cost_usd is total_cost_usd from the run's result record, at list prices.",
+ "runs": [
+  {
+   "model": "haiku",
+   "effort": "high",
+   "seed": 1,
+   "fully_correct": false,
+   "fixed": 39,
+   "wrong_functions": 40,
+   "missed": [
+    "add_business_days"
+   ],
+   "cost_usd": 1.3136,
+   "output_tokens": 173701,
+   "turns": 236,
+   "seconds": 691
+  },
+  {
+   "model": "haiku",
+   "effort": "high",
+   "seed": 2,
+   "fully_correct": true,
+   "fixed": 40,
+   "wrong_functions": 40,
+   "missed": [],
+   "cost_usd": 0.9133,
+   "output_tokens": 146005,
+   "turns": 127,
+   "seconds": 634
+  },
+  {
+   "model": "haiku",
+   "effort": "high",
+   "seed": 3,
+   "fully_correct": false,
+   "fixed": 39,
+   "wrong_functions": 40,
+   "missed": [
+    "wind_chill_c"
+   ],
+   "cost_usd": 0.8539,
+   "output_tokens": 113945,
+   "turns": 111,
+   "seconds": 485
+  },
+  {
+   "model": "haiku",
+   "effort": "high",
+   "seed": 4,
+   "fully_correct": false,
+   "fixed": 39,
+   "wrong_functions": 40,
+   "missed": [
+    "prorate_start"
+   ],
+   "cost_usd": 0.8468,
+   "output_tokens": 139183,
+   "turns": 246,
+   "seconds": 559
+  },
+  {
+   "model": "haiku",
+   "effort": "medium",
+   "seed": 1,
+   "fully_correct": true,
+   "fixed": 40,
+   "wrong_functions": 40,
+   "missed": [],
+   "cost_usd": 0.9253,
+   "output_tokens": 124971,
+   "turns": 134,
+   "seconds": 536
+  },
+  {
+   "model": "haiku",
+   "effort": "medium",
+   "seed": 2,
+   "fully_correct": false,
+   "fixed": 38,
+   "wrong_functions": 40,
+   "missed": [
+    "observed_date",
+    "nth_distinct_largest"
+   ],
+   "cost_usd": 0.7873,
+   "output_tokens": 92450,
+   "turns": 47,
+   "seconds": 415
+  },
+  {
+   "model": "haiku",
+   "effort": "medium",
+   "seed": 3,
+   "fully_correct": false,
+   "fixed": 39,
+   "wrong_functions": 40,
+   "missed": [
+    "format_invoice_number"
+   ],
+   "cost_usd": 0.9726,
+   "output_tokens": 116825,
+   "turns": 67,
+   "seconds": 536
+  },
+  {
+   "model": "haiku",
+   "effort": "medium",
+   "seed": 4,
+   "fully_correct": false,
+   "fixed": 38,
+   "wrong_functions": 40,
+   "missed": [
+    "to_hex",
+    "withholding_amount"
+   ],
+   "cost_usd": 0.8019,
+   "output_tokens": 118417,
+   "turns": 253,
+   "seconds": 490
+  },
+  {
+   "model": "haiku",
+   "effort": "medium",
+   "seed": 5,
+   "fully_correct": false,
+   "fixed": 39,
+   "wrong_functions": 40,
+   "missed": [
+    "checkout_possible"
+   ],
+   "cost_usd": 0.9424,
+   "output_tokens": 103293,
+   "turns": 53,
+   "seconds": 491
+  },
+  {
+   "model": "haiku",
+   "effort": "medium",
+   "seed": 6,
+   "fully_correct": false,
+   "fixed": 38,
+   "wrong_functions": 40,
+   "missed": [
+    "add_business_days",
+    "observed_date"
+   ],
+   "cost_usd": 1.0058,
+   "output_tokens": 112535,
+   "turns": 83,
+   "seconds": 494
+  },
+  {
+   "model": "haiku",
+   "effort": "medium",
+   "seed": 7,
+   "fully_correct": true,
+   "fixed": 40,
+   "wrong_functions": 40,
+   "missed": [],
+   "cost_usd": 0.7795,
+   "output_tokens": 116713,
+   "turns": 110,
+   "seconds": 527
+  },
+  {
+   "model": "haiku",
+   "effort": "medium",
+   "seed": 8,
+   "fully_correct": false,
+   "fixed": 38,
+   "wrong_functions": 40,
+   "missed": [
+    "add_business_days",
+    "oldest_claims_first"
+   ],
+   "cost_usd": 1.3657,
+   "output_tokens": 118308,
+   "turns": 140,
+   "seconds": 527
+  },
+  {
+   "model": "haiku",
+   "effort": "xhigh",
+   "seed": 1,
+   "fully_correct": true,
+   "fixed": 40,
+   "wrong_functions": 40,
+   "missed": [],
+   "cost_usd": 1.2239,
+   "output_tokens": 206673,
+   "turns": 252,
+   "seconds": 850
+  },
+  {
+   "model": "haiku",
+   "effort": "xhigh",
+   "seed": 2,
+   "fully_correct": true,
+   "fixed": 40,
+   "wrong_functions": 40,
+   "missed": [],
+   "cost_usd": 0.9604,
+   "output_tokens": 180925,
+   "turns": 239,
+   "seconds": 710
+  },
+  {
+   "model": "haiku",
+   "effort": "xhigh",
+   "seed": 3,
+   "fully_correct": true,
+   "fixed": 40,
+   "wrong_functions": 40,
+   "missed": [],
+   "cost_usd": 1.3955,
+   "output_tokens": 241603,
+   "turns": 79,
+   "seconds": 979
+  },
+  {
+   "model": "haiku",
+   "effort": "xhigh",
+   "seed": 4,
+   "fully_correct": true,
+   "fixed": 40,
+   "wrong_functions": 40,
+   "missed": [],
+   "cost_usd": 1.5309,
+   "output_tokens": 268886,
+   "turns": 356,
+   "seconds": 1052
+  },
+  {
+   "model": "haiku",
+   "effort": "xhigh",
+   "seed": 5,
+   "fully_correct": true,
+   "fixed": 40,
+   "wrong_functions": 40,
+   "missed": [],
+   "cost_usd": 1.7553,
+   "output_tokens": 283061,
+   "turns": 348,
+   "seconds": 1146
+  },
+  {
+   "model": "haiku",
+   "effort": "xhigh",
+   "seed": 6,
+   "fully_correct": false,
+   "fixed": 39,
+   "wrong_functions": 40,
+   "missed": [
+    "next_birthday"
+   ],
+   "cost_usd": 1.9228,
+   "output_tokens": 309784,
+   "turns": 103,
+   "seconds": 1263
+  },
+  {
+   "model": "haiku",
+   "effort": "xhigh",
+   "seed": 7,
+   "fully_correct": true,
+   "fixed": 40,
+   "wrong_functions": 40,
+   "missed": [],
+   "cost_usd": 1.4396,
+   "output_tokens": 190392,
+   "turns": 297,
+   "seconds": 819
+  },
+  {
+   "model": "haiku",
+   "effort": "xhigh",
+   "seed": 8,
+   "fully_correct": false,
+   "fixed": 39,
+   "wrong_functions": 40,
+   "missed": [
+    "observed_date"
+   ],
+   "cost_usd": 1.1591,
+   "output_tokens": 221209,
+   "turns": 272,
+   "seconds": 886
+  },
+  {
+   "model": "sonnet",
+   "effort": "high",
+   "seed": 1,
+   "fully_correct": true,
+   "fixed": 40,
+   "wrong_functions": 40,
+   "missed": [],
+   "cost_usd": 1.8653,
+   "output_tokens": 29070,
+   "turns": 23,
+   "seconds": 281
+  },
+  {
+   "model": "sonnet",
+   "effort": "high",
+   "seed": 2,
+   "fully_correct": false,
+   "fixed": 39,
+   "wrong_functions": 40,
+   "missed": [
+    "in_window"
+   ],
+   "cost_usd": 1.5807,
+   "output_tokens": 33007,
+   "turns": 30,
+   "seconds": 240
+  },
+  {
+   "model": "sonnet",
+   "effort": "high",
+   "seed": 3,
+   "fully_correct": true,
+   "fixed": 40,
+   "wrong_functions": 40,
+   "missed": [],
+   "cost_usd": 1.372,
+   "output_tokens": 26474,
+   "turns": 25,
+   "seconds": 211
+  },
+  {
+   "model": "sonnet",
+   "effort": "high",
+   "seed": 4,
+   "fully_correct": true,
+   "fixed": 40,
+   "wrong_functions": 40,
+   "missed": [],
+   "cost_usd": 1.4313,
+   "output_tokens": 30010,
+   "turns": 28,
+   "seconds": 232
+  },
+  {
+   "model": "sonnet",
+   "effort": "high",
+   "seed": 5,
+   "fully_correct": true,
+   "fixed": 40,
+   "wrong_functions": 40,
+   "missed": [],
+   "cost_usd": 1.5827,
+   "output_tokens": 24665,
+   "turns": 18,
+   "seconds": 203
+  },
+  {
+   "model": "sonnet",
+   "effort": "high",
+   "seed": 6,
+   "fully_correct": true,
+   "fixed": 40,
+   "wrong_functions": 40,
+   "missed": [],
+   "cost_usd": 1.5537,
+   "output_tokens": 31399,
+   "turns": 29,
+   "seconds": 254
+  },
+  {
+   "model": "sonnet",
+   "effort": "high",
+   "seed": 7,
+   "fully_correct": true,
+   "fixed": 40,
+   "wrong_functions": 40,
+   "missed": [],
+   "cost_usd": 1.5517,
+   "output_tokens": 26968,
+   "turns": 17,
+   "seconds": 224
+  },
+  {
+   "model": "sonnet",
+   "effort": "high",
+   "seed": 8,
+   "fully_correct": true,
+   "fixed": 40,
+   "wrong_functions": 40,
+   "missed": [],
+   "cost_usd": 1.4369,
+   "output_tokens": 28214,
+   "turns": 25,
+   "seconds": 219
+  },
+  {
+   "model": "sonnet",
+   "effort": "medium",
+   "seed": 1,
+   "fully_correct": true,
+   "fixed": 40,
+   "wrong_functions": 40,
+   "missed": [],
+   "cost_usd": 1.7056,
+   "output_tokens": 21380,
+   "turns": 20,
+   "seconds": 183
+  },
+  {
+   "model": "sonnet",
+   "effort": "medium",
+   "seed": 2,
+   "fully_correct": true,
+   "fixed": 40,
+   "wrong_functions": 40,
+   "missed": [],
+   "cost_usd": 1.5122,
+   "output_tokens": 19285,
+   "turns": 18,
+   "seconds": 154
+  },
+  {
+   "model": "sonnet",
+   "effort": "medium",
+   "seed": 3,
+   "fully_correct": true,
+   "fixed": 40,
+   "wrong_functions": 40,
+   "missed": [],
+   "cost_usd": 1.5013,
+   "output_tokens": 18814,
+   "turns": 17,
+   "seconds": 175
+  },
+  {
+   "model": "sonnet",
+   "effort": "medium",
+   "seed": 4,
+   "fully_correct": false,
+   "fixed": 39,
+   "wrong_functions": 40,
+   "missed": [
+    "remaining_quota"
+   ],
+   "cost_usd": 1.5778,
+   "output_tokens": 21098,
+   "turns": 11,
+   "seconds": 184
+  },
+  {
+   "model": "sonnet",
+   "effort": "medium",
+   "seed": 5,
+   "fully_correct": false,
+   "fixed": 39,
+   "wrong_functions": 40,
+   "missed": [
+    "parse_byte_range"
+   ],
+   "cost_usd": 1.412,
+   "output_tokens": 20555,
+   "turns": 28,
+   "seconds": 203
+  },
+  {
+   "model": "sonnet",
+   "effort": "medium",
+   "seed": 6,
+   "fully_correct": true,
+   "fixed": 40,
+   "wrong_functions": 40,
+   "missed": [],
+   "cost_usd": 1.419,
+   "output_tokens": 23438,
+   "turns": 27,
+   "seconds": 196
+  },
+  {
+   "model": "sonnet",
+   "effort": "medium",
+   "seed": 7,
+   "fully_correct": true,
+   "fixed": 40,
+   "wrong_functions": 40,
+   "missed": [],
+   "cost_usd": 1.3759,
+   "output_tokens": 21800,
+   "turns": 28,
+   "seconds": 189
+  },
+  {
+   "model": "sonnet",
+   "effort": "medium",
+   "seed": 8,
+   "fully_correct": false,
+   "fixed": 39,
+   "wrong_functions": 40,
+   "missed": [
+    "parse_byte_range"
+   ],
+   "cost_usd": 1.2861,
+   "output_tokens": 20554,
+   "turns": 28,
+   "seconds": 188
+  },
+  {
+   "model": "sonnet",
+   "effort": "xhigh",
+   "seed": 1,
+   "fully_correct": true,
+   "fixed": 40,
+   "wrong_functions": 40,
+   "missed": [],
+   "cost_usd": 2.0716,
+   "output_tokens": 56338,
+   "turns": 32,
+   "seconds": 378
+  },
+  {
+   "model": "sonnet",
+   "effort": "xhigh",
+   "seed": 2,
+   "fully_correct": false,
+   "fixed": 40,
+   "wrong_functions": 40,
+   "missed": [],
+   "cost_usd": 1.8689,
+   "output_tokens": 52306,
+   "turns": 18,
+   "seconds": 367
+  },
+  {
+   "model": "sonnet",
+   "effort": "xhigh",
+   "seed": 3,
+   "fully_correct": true,
+   "fixed": 40,
+   "wrong_functions": 40,
+   "missed": [],
+   "cost_usd": 1.8687,
+   "output_tokens": 49542,
+   "turns": 32,
+   "seconds": 336
+  },
+  {
+   "model": "sonnet",
+   "effort": "xhigh",
+   "seed": 4,
+   "fully_correct": true,
+   "fixed": 40,
+   "wrong_functions": 40,
+   "missed": [],
+   "cost_usd": 2.1651,
+   "output_tokens": 67888,
+   "turns": 42,
+   "seconds": 495
+  }
+ ]
+}

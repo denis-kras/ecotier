@@ -8,6 +8,15 @@ Until 1.0.0, the middle number goes up when a rule, a command or the standing re
 what Claude does, and the last number goes up for wording, documentation, tests and fixes that
 do not.
 
+## 0.4.1 (2026-12-18)
+
+- No rule changed. `benchmarks/README.md` has a new section on effort levels: on the 160-module
+  audit with no check, Haiku at `xhigh` and Sonnet at its default came out about level in misses
+  and cost, and Sonnet took a fifth of the time. The README says so in one sentence.
+- Wording: the README now says the two failed Haiku runs "missed 1 and 2 of their 40 wrong
+  functions", and the benchmark notes say "one or two subagents" for the 80-module audit, where
+  one of the four runs used two.
+
 ## 0.4.0 (2026-12-17)
 
 - Eco-Fable mode now saves Fable only while Fable is the tighter limit. When more of the weekly

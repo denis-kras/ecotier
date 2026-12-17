@@ -30,7 +30,7 @@ Costs are means per run at list prices. What the rows show:
   nothing in any of the six runs. In the clean setup the two "on" runs were cheaper, but nothing
   was delegated and there are only two pairs, so read that as "no extra cost", not as a saving.
 - **Four subagents on the 80-module audit roughly broke even** (−12%, +12%, −22%, 0%).
-- **One subagent on the same audit saved 24%.** After the rule "use the fewest subagents that
+- **With one or two subagents the same audit saved 24%.** After the rule "use the fewest subagents that
   fit" was added, all four pairs were cheaper (−25%, −17%, −34%, −15%), and the runs took about
   twice as long: 285 seconds against 149.
 - **On the 240-module generated audit, delegating first cost 70% more.** The generated package
@@ -574,6 +574,32 @@ Limits: one session per case; Windows with Git Bash only; a session with the mod
 add-on loaded was not run, only the script's own test of that case. Numbers are in
 `results-eco-fable-limits-2026-12-17.json`.
 
+## Does more effort replace a tier? 2026-12-17 and 2026-12-18
+
+One question the routing rules leave open: instead of sending reading to Sonnet, could Haiku do it
+at a higher effort level? Each run below is one headless session alone on the 160-module corpus
+audit, with no check to run and the effort set with `--effort`, on Claude Code 2.1.351.
+
+| Model and effort | Runs | Fully correct | Wrong functions missed | Mean cost | Mean time |
+|---|---|---|---|---|---|
+| Haiku `medium` (default) | 8 | 2 | 10 of 320 | $0.95 | 8 min |
+| Haiku `high` | 4 | 1 | 3 of 160 | $0.98 | 10 min |
+| Haiku `xhigh` | 8 | 6 | 2 of 320 | $1.42 | 16 min |
+| Sonnet `medium` (default) | 8 | 5 | 3 of 320 | $1.47 | 3 min |
+| Sonnet `high` | 8 | 7 | 1 of 320 | $1.55 | 4 min |
+| Sonnet `xhigh` | 4 | 3 | 0 of 160 | $1.99 | 7 min |
+
+- Haiku at `xhigh` and Sonnet at `medium`, its default in Claude Code, came out about level in
+  misses and in cost. Sonnet took a fifth of the time.
+- More effort reduced the misses on both models, and no level removed them in every run. The one
+  Sonnet `xhigh` run not counted as fully correct fixed all 40 and listed one extra function.
+- The rule is unchanged: without a check this reading goes to Sonnet, and with a check that counts
+  what is left it goes to Haiku.
+
+Limits: one task, 4 or 8 runs per row, sessions run alone and not as subagents of a Fable session.
+Seeds 1 to 4 for the rows with 4 runs, seeds 1 to 8 for the others. Numbers are in
+`results-effort-2026-12-18.json`.
+
 ## Limits
 
 - One machine, four days (2026-11-30 and 2026-12-02 to 2026-12-04), one session model (Fable 5.2,
@@ -645,6 +671,8 @@ instrument and agreed to within a cent on every run.
 - `results-eco-fable-2026-12-16.json`: the four-job task with Eco-Fable mode on and off.
 - `results-short-skill-2026-12-17.json`: the routing quiz and the eight tasks with the shorter skill.
 - `results-live-rules-2026-12-17.json`: the pause and hand-back sessions.
+- `results-eco-fable-limits-2026-12-17.json`: Eco-Fable mode with usage figures.
+- `results-effort-2026-12-18.json`: the effort levels on the 160-module audit.
 
 Four-job task, author's full setup, cost per run for seeds 1 to 4:
 

@@ -73,7 +73,7 @@ Not counted above: earlier versions of the rules, each changed because of its re
 | Before "method before model": three subagents read what a script could group | 240-module audit | 70% dearer |
 | The reading sent to Haiku with no check to run | 160-module audit | 67% cheaper, but only 2 of 4 runs fully correct |
 
-The Haiku routing was reverted: the other two runs missed 3 of 160 wrong functions between them. Ten more Haiku runs briefed directly, whole or split in half, did no better (4 of 10), so the misses are Haiku's own and not a briefing fault. You can still ask for it yourself with `@haiku`.
+The Haiku routing was reverted: the other two runs missed 1 and 2 of their 40 wrong functions. Raising Haiku's effort to `xhigh` did not make it cheaper than Sonnet either: in 8 runs each it missed 2 of 320 wrong functions for $1.42 a run, against 3 of 320 for $1.47 from Sonnet at its default, and it took five times as long. Ten more Haiku runs briefed directly, whole or split in half, did no better (4 of 10), so the misses are Haiku's own and not a briefing fault. You can still ask for it yourself with `@haiku`.
 
 The other rules were checked too, from 2026-11-30 to 2026-12-04:
 
